@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Log2FC e signific&acirc;ncia estat&iacute;stica: como interpretar resultados de prote&ocirc;mica? | GB Bioinformatics
+  </title>
+  <meta content="Entenda a magnitude e a dire&ccedil;&atilde;o das altera&ccedil;&otilde;es proteicas, valores-p, FDR e a import&acirc;ncia de interpretar efeito e incerteza em conjunto." name="description"/>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body>
+  <nav class="nav">
+   <div class="nav-inner">
+    <button aria-label="Abrir menu" class="nav-toggle" id="nav-toggle">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </button>
+    <a class="brand" href="index.html">
+     <span class="brand-dot">
+     </span>
+     GB Bioinformatics
+    </a>
+    <div class="nav-links">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="index.html#servicos">
+      Servi&ccedil;os
+     </a>
+     <a href="index.html#sobre">
+      Sobre
+     </a>
+     <a href="divulgacao-cientifica.html">
+      Divulga&ccedil;&atilde;o cient&iacute;fica
+     </a>
+     <a href="index.html#contato">
+      Contato
+     </a>
+    </div>
+    <div class="nav-search">
+     <input autocomplete="off" id="site-search" placeholder="Buscar conte&uacute;do..." type="text"/>
+     <div class="search-results" id="search-results">
+     </div>
+    </div>
+   </div>
+  </nav>
+  <header class="detail-hero editorial-hero">
+   <div class="container">
+    <p class="breadcrumb">
+     <a href="index.html">
+      home
+     </a>
+     /
+     <a href="divulgacao-cientifica.html">
+      Divulga&ccedil;&atilde;o cient&iacute;fica
+     </a>
+     / Prote&ocirc;mica quantitativa &middot; Interpreta&ccedil;&atilde;o de resultados
+    </p>
+    <p class="eyebrow">
+     Revista cient&iacute;fica &middot; Bioinform&aacute;tica aplicada
+    </p>
+    <h1>
+     Log2FC e signific&acirc;ncia estat&iacute;stica: como interpretar resultados de prote&ocirc;mica?
+    </h1>
+    <p class="lead">
+     Entenda a magnitude e a dire&ccedil;&atilde;o das altera&ccedil;&otilde;es proteicas, valores-p, FDR e a import&acirc;ncia de interpretar efeito e incerteza em conjunto.
+    </p>
+   </div>
+  </header>
+  <section class="editorial-section">
+   <div class="container editorial-layout">
+    <aside class="article-toc" id="article-toc">
+     <p class="toc-title">
+      Neste artigo
+     </p>
+     <nav aria-label="&Iacute;ndice do artigo">
+     </nav>
+    </aside>
+    <article class="article-content" id="article-content">
+     <div class="article-meta">
+      <span class="article-label">
+       Prote&ocirc;mica quantitativa &middot; Interpreta&ccedil;&atilde;o de resultados
+      </span>
+      <span>
+       Leitura cient&iacute;fica acess&iacute;vel
+      </span>
+     </div>
+     <h2 id="duas-dimensoes">
+      Duas perguntas diferentes sobre uma mesma compara&ccedil;&atilde;o
+     </h2>
+     <p>
+      Ao comparar a abund&acirc;ncia de prote&iacute;nas entre dois grupos, duas dimens&otilde;es precisam ser avaliadas em conjunto. A primeira &eacute; o tamanho e a dire&ccedil;&atilde;o da diferen&ccedil;a: quanto a abund&acirc;ncia estimada aumentou ou diminuiu? A segunda &eacute; a for&ccedil;a da evid&ecirc;ncia estat&iacute;stica: considerando a variabilidade e o modelo, qu&atilde;o compat&iacute;veis s&atilde;o os dados com a hip&oacute;tese de aus&ecirc;ncia de diferen&ccedil;a? O Log2 Fold Change (Log2FC) responde principalmente &agrave; primeira pergunta; o teste estat&iacute;stico e seu valor-p respondem &agrave; segunda.
+     </p>
+     <p>
+      Essas medidas n&atilde;o s&atilde;o intercambi&aacute;veis. O Log2FC n&atilde;o informa, sozinho, se uma diferen&ccedil;a &eacute; estatisticamente sustentada. Da mesma forma, um valor-p pequeno n&atilde;o revela se o efeito &eacute; grande ou biologicamente relevante.
+     </p>
+     <h2 id="log2fc">
+      O que &eacute; Log2 Fold Change?
+     </h2>
+     <p>
+      Fold Change (FC) &eacute; a raz&atilde;o entre a abund&acirc;ncia estimada em uma condi&ccedil;&atilde;o e a abund&acirc;ncia estimada em uma condi&ccedil;&atilde;o de refer&ecirc;ncia. Se a prote&iacute;na apresenta abund&acirc;ncia duas vezes maior no grupo A em rela&ccedil;&atilde;o ao grupo B, FC = 2. Se apresenta metade da abund&acirc;ncia, FC = 0,5. Como raz&otilde;es acima e abaixo de 1 s&atilde;o assim&eacute;tricas, &eacute; comum aplicar logaritmo na base 2:
+     </p>
+     <p>
+      <strong>
+       Log2FC = log2(abund&acirc;ncia no grupo A / abund&acirc;ncia no grupo B)
+      </strong>
+     </p>
+     <p>
+      Na escala log2, aumentos e redu&ccedil;&otilde;es rec&iacute;procos ficam sim&eacute;tricos em torno de zero. Log2FC = 0 indica raz&atilde;o igual a 1, ou seja, nenhuma diferen&ccedil;a estimada; Log2FC = 1 corresponde a FC = 2; Log2FC = -1 corresponde a FC = 0,5. Log2FC = 2 representa FC = 4, enquanto Log2FC = -2 representa FC = 0,25.
+     </p>
+     <h2 id="interpretar-magnitude">
+      Como interpretar magnitude e dire&ccedil;&atilde;o?
+     </h2>
+     <p>
+      O sinal indica a dire&ccedil;&atilde;o em rela&ccedil;&atilde;o &agrave; ordem da compara&ccedil;&atilde;o definida no modelo. Um Log2FC positivo significa maior abund&acirc;ncia no numerador (ou grupo de interesse, conforme a parametriza&ccedil;&atilde;o); um valor negativo indica menor abund&acirc;ncia nesse grupo. Por isso, antes de interpretar uma tabela, confira qual grupo foi definido como refer&ecirc;ncia e como o contraste foi especificado. Inverter a compara&ccedil;&atilde;o troca o sinal do Log2FC, mas n&atilde;o altera a diferen&ccedil;a biol&oacute;gica subjacente.
+     </p>
+     <table class="article-table">
+      <thead>
+       <tr>
+        <th>
+         Log2FC
+        </th>
+        <th>
+         Fold Change
+        </th>
+        <th>
+         Interpreta&ccedil;&atilde;o (A em rela&ccedil;&atilde;o a B)
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         0
+        </td>
+        <td>
+         1
+        </td>
+        <td>
+         Sem diferen&ccedil;a estimada
+        </td>
+       </tr>
+       <tr>
+        <td>
+         +1
+        </td>
+        <td>
+         2
+        </td>
+        <td>
+         Duas vezes maior em A
+        </td>
+       </tr>
+       <tr>
+        <td>
+         -1
+        </td>
+        <td>
+         0,5
+        </td>
+        <td>
+         Metade da abund&acirc;ncia em A
+        </td>
+       </tr>
+       <tr>
+        <td>
+         +0,5
+        </td>
+        <td>
+         &asymp; 1,41
+        </td>
+        <td>
+         Aumento de aproximadamente 41%
+        </td>
+       </tr>
+       <tr>
+        <td>
+         -0,5
+        </td>
+        <td>
+         &asymp; 0,71
+        </td>
+        <td>
+         Redu&ccedil;&atilde;o de aproximadamente 29%
+        </td>
+       </tr>
+       <tr>
+        <td>
+         +2
+        </td>
+        <td>
+         4
+        </td>
+        <td>
+         Quatro vezes maior em A
+        </td>
+       </tr>
+       <tr>
+        <td>
+         -2
+        </td>
+        <td>
+         0,25
+        </td>
+        <td>
+         Um quarto da abund&acirc;ncia em A
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <p>
+      O Log2FC costuma ser calculado a partir de abund&acirc;ncias em escala log2, nas quais a diferen&ccedil;a entre m&eacute;dias corresponde ao log2 da raz&atilde;o entre abund&acirc;ncias geom&eacute;tricas. A interpreta&ccedil;&atilde;o exata depende do pr&eacute;-processamento e do modelo. Verifique tamb&eacute;m a conven&ccedil;&atilde;o da ferramenta: alguns programas reportam log2FC, outros FC ou diferen&ccedil;as em escalas transformadas distintas.
+     </p>
+     <h2 id="significancia">
+      O que significa signific&acirc;ncia estat&iacute;stica?
+     </h2>
+     <p>
+      Em uma an&aacute;lise diferencial, o teste estat&iacute;stico avalia os dados sob uma hip&oacute;tese nula &mdash; frequentemente, aus&ecirc;ncia de diferen&ccedil;a entre as condi&ccedil;&otilde;es &mdash; em rela&ccedil;&atilde;o a uma hip&oacute;tese alternativa. O valor-p representa a probabilidade, assumindo a hip&oacute;tese nula e os pressupostos do modelo, de observar um resultado t&atilde;o extremo quanto o obtido ou mais extremo. Ele n&atilde;o &eacute; a probabilidade de a hip&oacute;tese nula ser verdadeira, nem a probabilidade de o resultado ter ocorrido &ldquo;por acaso&rdquo;.
+     </p>
+     <p>
+      O valor-p depende n&atilde;o apenas da magnitude do efeito, mas tamb&eacute;m da variabilidade, do n&uacute;mero de r&eacute;plicas, do desenho experimental e do modelo utilizado. Uma diferen&ccedil;a modesta pode gerar valor-p pequeno quando &eacute; estimada com alta precis&atilde;o e muitas r&eacute;plicas; uma diferen&ccedil;a aparentemente grande pode n&atilde;o atingir signific&acirc;ncia quando os dados s&atilde;o muito vari&aacute;veis ou o n&uacute;mero de amostras &eacute; reduzido.
+     </p>
+     <h2 id="valor-p-fdr">
+      Valor-p, valor-p ajustado e FDR
+     </h2>
+     <p>
+      Em prote&ocirc;mica, milhares de prote&iacute;nas podem ser testadas na mesma an&aacute;lise. Se cada teste fosse interpretado isoladamente com um limiar de 0,05, seria esperado um n&uacute;mero relevante de resultados positivos apenas por flutua&ccedil;&atilde;o estat&iacute;stica quando todas as hip&oacute;teses nulas fossem verdadeiras. Por isso, &eacute; necess&aacute;rio considerar testes m&uacute;ltiplos.
+     </p>
+     <p>
+      O procedimento de Benjamini&ndash;Hochberg &eacute; amplamente utilizado para controlar a taxa de falsas descobertas (FDR). O valor-p ajustado &mdash; frequentemente chamado de p.adjust, q-value ou FDR, conforme o m&eacute;todo &mdash; deve ser interpretado de acordo com a defini&ccedil;&atilde;o implementada pela ferramenta. Um FDR de 5% n&atilde;o significa que cada prote&iacute;na selecionada tenha exatamente 5% de chance de ser falsa; &eacute; uma propriedade de controle do conjunto de descobertas sob os pressupostos do procedimento.
+     </p>
+     <h2 id="efeito-incerteza">
+      Tamanho do efeito e incerteza devem caminhar juntos
+     </h2>
+     <p>
+      O Log2FC &eacute; uma estimativa pontual. Como qualquer estimativa, possui incerteza, que pode ser representada por erro-padr&atilde;o ou intervalo de confian&ccedil;a. Um intervalo amplo indica que os dados permitem uma faixa maior de valores plaus&iacute;veis para o efeito. Um intervalo estreito indica maior precis&atilde;o, embora n&atilde;o garanta aus&ecirc;ncia de vi&eacute;s ou relev&acirc;ncia biol&oacute;gica.
+     </p>
+     <p>
+      Considere dois cen&aacute;rios hipot&eacute;ticos. No primeiro, uma prote&iacute;na apresenta Log2FC = 1,2, mas as r&eacute;plicas s&atilde;o muito heterog&ecirc;neas e o intervalo de confian&ccedil;a &eacute; amplo; o efeito estimado &eacute; grande, por&eacute;m incerto. No segundo, outra prote&iacute;na apresenta Log2FC = 0,25 com baixa variabilidade e muitas r&eacute;plicas; o efeito &eacute; menor, mas pode ser estimado com maior precis&atilde;o. A decis&atilde;o de priorizar uma prote&iacute;na n&atilde;o deve se apoiar em uma &uacute;nica coluna da tabela.
+     </p>
+     <h2 id="limiares">
+      &Eacute; necess&aacute;rio definir um limiar de Log2FC?
+     </h2>
+     <p>
+      Um limiar de tamanho de efeito pode ser &uacute;til para destacar altera&ccedil;&otilde;es potencialmente relevantes, mas n&atilde;o existe um valor universal que separe mudan&ccedil;as biologicamente importantes de mudan&ccedil;as irrelevantes. A escolha deve considerar o sistema estudado, a variabilidade t&eacute;cnica e biol&oacute;gica, a escala do ensaio, a literatura e a pergunta experimental. Um corte como |Log2FC| &ge; 0,58, por exemplo, equivale aproximadamente a uma altera&ccedil;&atilde;o de 1,5 vez; isso n&atilde;o o torna automaticamente adequado para todos os estudos.
+     </p>
+     <p>
+      &Eacute; importante distinguir testar se o efeito &eacute; diferente de zero de testar se ele excede uma magnitude m&iacute;nima considerada relevante. Aplicar um corte de Log2FC depois do teste convencional &eacute; uma regra de prioriza&ccedil;&atilde;o, n&atilde;o necessariamente um teste formal de efeito m&iacute;nimo. Quando a pergunta exige evid&ecirc;ncia de que o efeito supera um limite, devem ser considerados m&eacute;todos estat&iacute;sticos que testem explicitamente essa hip&oacute;tese.
+     </p>
+     <h2 id="visualizacao">
+      Como essas medidas aparecem nos gr&aacute;ficos?
+     </h2>
+     <p>
+      No volcano plot, o eixo x geralmente representa Log2FC e o eixo y representa &minus;log10 do valor-p ou do FDR. Pontos mais afastados de zero indicam maior magnitude estimada; pontos mais altos indicam maior evid&ecirc;ncia estat&iacute;stica segundo a medida usada no eixo. As linhas de corte s&atilde;o escolhas anal&iacute;ticas e visuais, n&atilde;o fronteiras naturais entre prote&iacute;nas importantes e n&atilde;o importantes.
+     </p>
+     <p>
+      Um heatmap pode mostrar padr&otilde;es relativos de abund&acirc;ncia nas amostras, enquanto PCA permite avaliar a estrutura global dos dados e poss&iacute;veis efeitos de lote ou amostras at&iacute;picas. Essas visualiza&ccedil;&otilde;es s&atilde;o explorat&oacute;rias: n&atilde;o substituem o teste estat&iacute;stico, n&atilde;o corrigem um desenho experimental inadequado e n&atilde;o demonstram causalidade.
+     </p>
+     <h2 id="boas-praticas">
+      Cuidados para uma interpreta&ccedil;&atilde;o confi&aacute;vel
+     </h2>
+     <ul>
+      <li>
+       <strong>
+        Confirme o contraste:
+       </strong>
+       identifique grupo de refer&ecirc;ncia, dire&ccedil;&atilde;o e unidade do Log2FC.
+      </li>
+      <li>
+       <strong>
+        Observe a variabilidade:
+       </strong>
+       examine r&eacute;plicas biol&oacute;gicas, dispers&atilde;o e intervalos de confian&ccedil;a.
+      </li>
+      <li>
+       <strong>
+        Considere testes m&uacute;ltiplos:
+       </strong>
+       reporte valores-p ajustados ou FDR, n&atilde;o apenas valores-p brutos.
+      </li>
+      <li>
+       <strong>
+        N&atilde;o confunda aus&ecirc;ncia de signific&acirc;ncia com aus&ecirc;ncia de efeito:
+       </strong>
+       baixo poder estat&iacute;stico pode produzir resultados inconclusivos.
+      </li>
+      <li>
+       <strong>
+        N&atilde;o confunda signific&acirc;ncia com import&acirc;ncia:
+       </strong>
+       avalie magnitude, contexto e plausibilidade biol&oacute;gica.
+      </li>
+      <li>
+       <strong>
+        Descreva o modelo:
+       </strong>
+       informe covari&aacute;veis, pareamento, blocos, normaliza&ccedil;&atilde;o e tratamento de valores ausentes.
+      </li>
+     </ul>
+     <h2 id="conclusao">
+      Em s&iacute;ntese
+     </h2>
+     <p>
+      Log2FC e signific&acirc;ncia estat&iacute;stica descrevem aspectos complementares de uma compara&ccedil;&atilde;o prote&ocirc;mica. O Log2FC resume a magnitude e a dire&ccedil;&atilde;o da altera&ccedil;&atilde;o estimada; o teste estat&iacute;stico avalia a evid&ecirc;ncia dispon&iacute;vel considerando a variabilidade e o modelo; o ajuste por FDR considera a realiza&ccedil;&atilde;o de m&uacute;ltiplos testes. Uma interpreta&ccedil;&atilde;o s&oacute;lida integra essas medidas &agrave; incerteza, ao desenho experimental e &agrave; relev&acirc;ncia biol&oacute;gica, evitando transformar limiares convencionais em regras universais.
+     </p>
+     <section class="references" id="referencias">
+      <h2>
+       Refer&ecirc;ncias
+      </h2>
+      <ol>
+       <li>
+        Ritchie ME et al. (2015). limma powers differential expression analyses for RNA-sequencing and microarray studies.
+        <em>
+         Nucleic Acids Research
+        </em>
+        .
+        <a href="https://doi.org/10.1093/nar/gkv007" rel="noopener" target="_blank">
+         doi:10.1093/nar/gkv007
+        </a>
+        .
+       </li>
+       <li>
+        Lazar C et al. (2016). Accounting for the multiple natures of missing values in label-free quantitative proteomics data sets to compare imputation strategies.
+        <em>
+         Journal of Proteome Research
+        </em>
+        .
+        <a href="https://doi.org/10.1021/acs.jproteome.5b00981" rel="noopener" target="_blank">
+         doi:10.1021/acs.jproteome.5b00981
+        </a>
+        .
+       </li>
+       <li>
+        Choi M et al. (2014). MSstats: an R package for statistical analysis of quantitative mass spectrometry-based proteomic experiments.
+        <em>
+         Bioinformatics
+        </em>
+        .
+        <a href="https://doi.org/10.1093/bioinformatics/btt305" rel="noopener" target="_blank">
+         doi:10.1093/bioinformatics/btt305
+        </a>
+        .
+       </li>
+       <li>
+        Benjamini Y, Hochberg Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing.
+        <em>
+         Journal of the Royal Statistical Society: Series B
+        </em>
+        .
+        <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" rel="noopener" target="_blank">
+         doi:10.1111/j.2517-6161.1995.tb02031.x
+        </a>
+        .
+       </li>
+       <li>
+        Aebersold R, Mann M. (2016). Mass-spectrometric exploration of proteome structure and function.
+        <em>
+         Nature
+        </em>
+        .
+        <a href="https://doi.org/10.1038/nature19949" rel="noopener" target="_blank">
+         doi:10.1038/nature19949
+        </a>
+        .
+       </li>
+      </ol>
+     </section>
+     <div class="back-cta article-cta">
+      <div>
+       <h3>
+        Quer aprofundar a an&aacute;lise dos seus dados?
+       </h3>
+       <p>
+        Conhe&ccedil;a os servi&ccedil;os de bioinform&aacute;tica e consultoria para projetos de pesquisa.
+       </p>
+      </div>
+      <a class="btn btn-primary" href="index.html#contato">
+       Falar sobre meu projeto
+      </a>
+     </div>
+     <p class="article-back">
+      <a href="divulgacao-cientifica.html">
+       &larr; Voltar &agrave; revista cient&iacute;fica
+      </a>
+     </p>
+    </article>
+   </div>
+  </section>
+  <a class="floating-contact" href="index.html#contato">
+   Vamos conversar &nearrow;
+  </a>
+  <footer>
+   <div class="container footer-inner">
+    <span>
+     &copy; 2026 GB Bioinformatics
+    </span>
+    <a href="index.html">
+     &larr; Voltar para home
+    </a>
+   </div>
+   <div class="container" style="padding-bottom:16px;text-align:center">
+    <a href="politica-de-privacidade.html" style="font-size:12px;color:var(--text-tertiary)">
+     Pol&iacute;tica de Privacidade
+    </a>
+   </div>
+  </footer>
+  <script src="script.js">
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script data-cf-beacon='{"token": "6b4488f28a99471791528139cd4b5e89"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module">
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+ </body>
+</html>

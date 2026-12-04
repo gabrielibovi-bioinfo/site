@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Prote&ocirc;mica quantitativa: como identificar altera&ccedil;&otilde;es na abund&acirc;ncia de prote&iacute;nas? | GB Bioinformatics
+  </title>
+  <meta content="Entenda como os dados de espectrometria de massas s&atilde;o quantificados, normalizados e comparados para identificar altera&ccedil;&otilde;es na abund&acirc;ncia proteica." name="description"/>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body>
+  <nav class="nav">
+   <div class="nav-inner">
+    <button aria-label="Abrir menu" class="nav-toggle" id="nav-toggle">
+     <span>
+     </span>
+     <span>
+     </span>
+     <span>
+     </span>
+    </button>
+    <a class="brand" href="index.html">
+     <span class="brand-dot">
+     </span>
+     GB Bioinformatics
+    </a>
+    <div class="nav-links">
+     <a href="index.html">
+      Home
+     </a>
+     <a href="index.html#servicos">
+      Servi&ccedil;os
+     </a>
+     <a href="index.html#sobre">
+      Sobre
+     </a>
+     <a href="divulgacao-cientifica.html">
+      Divulga&ccedil;&atilde;o cient&iacute;fica
+     </a>
+     <a href="index.html#contato">
+      Contato
+     </a>
+    </div>
+    <div class="nav-search">
+     <input autocomplete="off" id="site-search" placeholder="Buscar conte&uacute;do..." type="text"/>
+     <div class="search-results" id="search-results">
+     </div>
+    </div>
+   </div>
+  </nav>
+  <header class="detail-hero editorial-hero">
+   <div class="container">
+    <p class="breadcrumb">
+     <a href="index.html">
+      home
+     </a>
+     /
+     <a href="divulgacao-cientifica.html">
+      Divulga&ccedil;&atilde;o cient&iacute;fica
+     </a>
+     / Prote&ocirc;mica quantitativa &middot; An&aacute;lise diferencial
+    </p>
+    <p class="eyebrow">
+     Revista cient&iacute;fica &middot; Bioinform&aacute;tica aplicada
+    </p>
+    <h1>
+     Prote&ocirc;mica quantitativa: como identificar altera&ccedil;&otilde;es na abund&acirc;ncia de prote&iacute;nas?
+    </h1>
+    <p class="lead">
+     Entenda como os dados de espectrometria de massas s&atilde;o quantificados, normalizados e comparados para identificar altera&ccedil;&otilde;es na abund&acirc;ncia proteica.
+    </p>
+   </div>
+  </header>
+  <section class="editorial-section">
+   <div class="container editorial-layout">
+    <aside class="article-toc" id="article-toc">
+     <p class="toc-title">
+      Neste artigo
+     </p>
+     <nav aria-label="&Iacute;ndice do artigo">
+     </nav>
+    </aside>
+    <article class="article-content" id="article-content">
+     <div class="article-meta">
+      <span class="article-label">
+       Prote&ocirc;mica quantitativa &middot; An&aacute;lise diferencial
+      </span>
+      <span>
+       Leitura cient&iacute;fica acess&iacute;vel
+      </span>
+     </div>
+     <h2 id="fundamentos">
+      O que significa quantificar prote&iacute;nas?
+     </h2>
+     <p>
+      Na prote&ocirc;mica quantitativa, o objetivo &eacute; comparar a abund&acirc;ncia relativa de prote&iacute;nas entre amostras ou condi&ccedil;&otilde;es biol&oacute;gicas. Em experimentos baseados em espectrometria de massas, a quantifica&ccedil;&atilde;o costuma partir da intensidade dos sinais associados a pept&iacute;deos, que s&atilde;o ent&atilde;o combinados ou resumidos para estimar a abund&acirc;ncia em n&iacute;vel de prote&iacute;na. Portanto, o resultado n&atilde;o &eacute; uma contagem direta de mol&eacute;culas: &eacute; uma estimativa dependente da prepara&ccedil;&atilde;o da amostra, aquisi&ccedil;&atilde;o instrumental, processamento e estrat&eacute;gia de quantifica&ccedil;&atilde;o.
+     </p>
+     <p>
+      Em abordagens
+      <em>
+       label-free
+      </em>
+      (LFQ), as amostras s&atilde;o analisadas separadamente e comparadas por intensidades de pept&iacute;deos ou prote&iacute;nas. Em m&eacute;todos com marca&ccedil;&atilde;o, como TMT, amostras recebem etiquetas qu&iacute;micas distintas e podem ser analisadas em conjunto. Estrat&eacute;gias DIA (data-independent acquisition) e DDA (data-dependent acquisition) diferem na forma como os precursores s&atilde;o selecionados e fragmentados, influenciando cobertura, reprodutibilidade e processamento. Nenhuma estrat&eacute;gia elimina a necessidade de controles de qualidade e desenho experimental adequado.
+     </p>
+     <h2 id="matriz">
+      Da identifica&ccedil;&atilde;o &agrave; matriz quantitativa
+     </h2>
+     <p>
+      Ap&oacute;s a aquisi&ccedil;&atilde;o, os espectros s&atilde;o processados para identificar pept&iacute;deos e inferir prote&iacute;nas. A identifica&ccedil;&atilde;o envolve controlar a taxa de falsas descobertas (FDR), frequentemente em n&iacute;veis separados para PSMs, pept&iacute;deos e prote&iacute;nas. Em seguida, os sinais quantitativos s&atilde;o organizados em uma matriz: linhas representam prote&iacute;nas e colunas representam amostras. Essa matriz deve preservar metadados essenciais, como grupo experimental, lote, indiv&iacute;duo, condi&ccedil;&atilde;o, pareamento e eventuais covari&aacute;veis.
+     </p>
+     <p>
+      Antes de comparar grupos, &eacute; importante verificar a qualidade global dos dados. Distribui&ccedil;&otilde;es de intensidade, n&uacute;mero de prote&iacute;nas identificadas por amostra, propor&ccedil;&atilde;o de valores ausentes, correla&ccedil;&otilde;es entre r&eacute;plicas, PCA e agrupamentos podem revelar amostras at&iacute;picas, efeitos de lote ou problemas t&eacute;cnicos. A exclus&atilde;o de uma amostra n&atilde;o deve ser decidida apenas porque ela se afasta do grupo: &eacute; necess&aacute;rio investigar evid&ecirc;ncias t&eacute;cnicas e documentar a decis&atilde;o.
+     </p>
+     <h2 id="normalizacao">
+      Por que normalizar os dados?
+     </h2>
+     <p>
+      As intensidades podem variar entre amostras por raz&otilde;es que n&atilde;o correspondem a diferen&ccedil;as biol&oacute;gicas de interesse, como quantidade total de material injetado, efici&ecirc;ncia de extra&ccedil;&atilde;o, digest&atilde;o, marca&ccedil;&atilde;o ou resposta instrumental. A normaliza&ccedil;&atilde;o busca reduzir essas varia&ccedil;&otilde;es sistem&aacute;ticas para tornar as amostras compar&aacute;veis, sem apagar diferen&ccedil;as biol&oacute;gicas reais.
+     </p>
+     <p>
+      H&aacute; diferentes estrat&eacute;gias, e a escolha depende da plataforma e das caracter&iacute;sticas dos dados. A normaliza&ccedil;&atilde;o pela mediana ou por fatores de escala ajusta deslocamentos globais; m&eacute;todos como quantile normalization aproximam distribui&ccedil;&otilde;es; abordagens de estabiliza&ccedil;&atilde;o de vari&acirc;ncia, como VSN, procuram lidar com a rela&ccedil;&atilde;o entre intensidade m&eacute;dia e vari&acirc;ncia. Em experimentos TMT, podem ser considerados fatores de normaliza&ccedil;&atilde;o entre canais e estrat&eacute;gias para reduzir interfer&ecirc;ncia ou efeitos de lote. Nenhum m&eacute;todo &eacute; universalmente superior: a decis&atilde;o deve ser sustentada por diagn&oacute;stico antes e depois da normaliza&ccedil;&atilde;o.
+     </p>
+     <p>
+      Uma premissa importante &eacute; que a maioria das prote&iacute;nas n&atilde;o sofre altera&ccedil;&atilde;o global na mesma dire&ccedil;&atilde;o e magnitude. Se houver uma mudan&ccedil;a global verdadeira no conte&uacute;do proteico, uma normaliza&ccedil;&atilde;o que force todas as amostras a distribui&ccedil;&otilde;es semelhantes pode atenuar esse sinal. Por isso, a normaliza&ccedil;&atilde;o deve ser compat&iacute;vel com a pergunta biol&oacute;gica e, quando poss&iacute;vel, com controles internos ou padr&otilde;es apropriados.
+     </p>
+     <h2 id="ausentes">
+      Valores ausentes: um desafio central
+     </h2>
+     <p>
+      Valores ausentes s&atilde;o comuns em prote&ocirc;mica e podem surgir por raz&otilde;es distintas. Um pept&iacute;deo pode n&atilde;o ser detectado por estar abaixo do limite de detec&ccedil;&atilde;o, por sele&ccedil;&atilde;o estoc&aacute;stica na aquisi&ccedil;&atilde;o, por interfer&ecirc;ncia, ou por falhas de identifica&ccedil;&atilde;o e quantifica&ccedil;&atilde;o. Em termos gerais, aus&ecirc;ncias relacionadas &agrave; baixa abund&acirc;ncia podem ser n&atilde;o aleat&oacute;rias (MNAR), enquanto outras podem se comportar de forma mais pr&oacute;xima de aus&ecirc;ncias aleat&oacute;rias (MAR/MCAR). A origem n&atilde;o pode ser determinada apenas olhando a c&eacute;lula vazia da matriz.
+     </p>
+     <p>
+      Substituir todos os valores ausentes por zero ou por um &uacute;nico valor baixo pode distorcer vari&acirc;ncias, estimativas de efeito e testes. Imputa&ccedil;&atilde;o por valores baixos pode ser justific&aacute;vel em certos cen&aacute;rios de aus&ecirc;ncia dependente da abund&acirc;ncia, mas n&atilde;o deve ser aplicada automaticamente a toda matriz. M&eacute;todos baseados em vizinhos, modelos probabil&iacute;sticos ou an&aacute;lise sem imputa&ccedil;&atilde;o tamb&eacute;m t&ecirc;m pressupostos e limita&ccedil;&otilde;es. &Eacute; recomend&aacute;vel avaliar o padr&atilde;o de aus&ecirc;ncia por grupo, documentar a estrat&eacute;gia e, quando relevante, testar a robustez das conclus&otilde;es a decis&otilde;es alternativas.
+     </p>
+     <h2 id="diferencial">
+      Como funciona a an&aacute;lise diferencial?
+     </h2>
+     <p>
+      A an&aacute;lise diferencial estima quais prote&iacute;nas apresentam evid&ecirc;ncia de altera&ccedil;&atilde;o de abund&acirc;ncia entre condi&ccedil;&otilde;es. Em geral, intensidades s&atilde;o transformadas em escala logar&iacute;tmica, frequentemente log2, e um modelo estat&iacute;stico estima a diferen&ccedil;a entre grupos considerando a variabilidade observada. O desenho pode exigir modelos pareados, inclus&atilde;o de covari&aacute;veis, blocos ou fatores de lote. A estrutura do modelo deve refletir como as amostras foram realmente coletadas.
+     </p>
+     <p>
+      Ferramentas como limma, MSstats e outros m&eacute;todos especializados oferecem abordagens para estimar efeitos e incerteza em dados prote&ocirc;micos. O limma utiliza modelos lineares e modera&ccedil;&atilde;o emp&iacute;rica das vari&acirc;ncias, o que pode ser &uacute;til quando h&aacute; muitas prote&iacute;nas e n&uacute;mero limitado de r&eacute;plicas. A escolha do m&eacute;todo deve considerar se os dados s&atilde;o LFQ, TMT ou DIA, a unidade de an&aacute;lise, a estrutura de replica&ccedil;&atilde;o, os valores ausentes e os pressupostos do modelo. R&eacute;plicas t&eacute;cnicas n&atilde;o substituem r&eacute;plicas biol&oacute;gicas independentes.
+     </p>
+     <p>
+      Como milhares de prote&iacute;nas podem ser testadas simultaneamente, valores-p brutos n&atilde;o s&atilde;o suficientes. O ajuste para testes m&uacute;ltiplos, frequentemente pelo procedimento de Benjamini&ndash;Hochberg, controla a taxa de falsas descobertas (FDR) no conjunto de testes. &Eacute; importante relatar tanto o tamanho do efeito &mdash; por exemplo, log2FC &mdash; quanto a medida de evid&ecirc;ncia estat&iacute;stica ajustada, al&eacute;m de estimativas de incerteza quando dispon&iacute;veis.
+     </p>
+     <h2 id="interpretacao">
+      Como interpretar os resultados?
+     </h2>
+     <p>
+      Uma tabela de an&aacute;lise diferencial geralmente apresenta identifica&ccedil;&atilde;o da prote&iacute;na, abund&acirc;ncia m&eacute;dia ou estimada, log2FC, valor-p, valor-p ajustado (ou q-value) e, dependendo do m&eacute;todo, erro-padr&atilde;o ou intervalo de confian&ccedil;a. O log2FC descreve magnitude e dire&ccedil;&atilde;o da diferen&ccedil;a; o valor-p avalia a compatibilidade dos dados com a hip&oacute;tese nula sob o modelo; o valor ajustado considera a multiplicidade de testes.
+     </p>
+     <p>
+      Um resultado estatisticamente significativo n&atilde;o &eacute; necessariamente biologicamente importante, e um efeito de grande magnitude pode permanecer incerto quando h&aacute; poucas r&eacute;plicas ou alta variabilidade. A interpreta&ccedil;&atilde;o deve integrar magnitude, incerteza, consist&ecirc;ncia entre r&eacute;plicas, qualidade da identifica&ccedil;&atilde;o, contexto experimental e plausibilidade biol&oacute;gica. Gr&aacute;ficos como volcano plot, heatmap e PCA ajudam a explorar padr&otilde;es, mas n&atilde;o substituem a avalia&ccedil;&atilde;o do modelo nem a valida&ccedil;&atilde;o independente.
+     </p>
+     <h2 id="limitacoes">
+      Limita&ccedil;&otilde;es e boas pr&aacute;ticas
+     </h2>
+     <p>
+      A cobertura prote&ocirc;mica &eacute; influenciada pela abund&acirc;ncia, solubilidade, digestibilidade e propriedades dos pept&iacute;deos, al&eacute;m da instrumenta&ccedil;&atilde;o e do m&eacute;todo de aquisi&ccedil;&atilde;o. Prote&iacute;nas pouco abundantes, hidrof&oacute;bicas ou compartilhadas por diferentes isoformas podem ser dif&iacute;ceis de detectar ou quantificar de forma inequ&iacute;voca. A infer&ecirc;ncia de prote&iacute;nas a partir de pept&iacute;deos tamb&eacute;m pode gerar grupos de prote&iacute;nas indistingu&iacute;veis quando n&atilde;o h&aacute; pept&iacute;deos &uacute;nicos suficientes.
+     </p>
+     <p>
+      Al&eacute;m disso, a abund&acirc;ncia de uma prote&iacute;na n&atilde;o equivale diretamente &agrave; sua atividade. Modifica&ccedil;&otilde;es p&oacute;s-traducionais, localiza&ccedil;&atilde;o subcelular, intera&ccedil;&otilde;es e atividade enzim&aacute;tica podem exigir an&aacute;lises espec&iacute;ficas. A rela&ccedil;&atilde;o entre RNA e prote&iacute;na tamb&eacute;m n&atilde;o &eacute; necessariamente linear, pois tradu&ccedil;&atilde;o e degrada&ccedil;&atilde;o atuam em diferentes escalas temporais.
+     </p>
+     <p>
+      Um fluxo robusto come&ccedil;a antes do processamento: planejamento amostral, randomiza&ccedil;&atilde;o da ordem de aquisi&ccedil;&atilde;o, balanceamento de lotes, controles e n&uacute;mero adequado de r&eacute;plicas s&atilde;o decisivos. Na publica&ccedil;&atilde;o, descreva prepara&ccedil;&atilde;o, plataforma, estrat&eacute;gia de aquisi&ccedil;&atilde;o, crit&eacute;rios de identifica&ccedil;&atilde;o, normaliza&ccedil;&atilde;o, tratamento de aus&ecirc;ncias, modelo estat&iacute;stico, ajuste de m&uacute;ltiplos testes e par&acirc;metros usados. Disponibilizar dados e metadados quando poss&iacute;vel favorece reprodutibilidade.
+     </p>
+     <h2 id="conclusao">
+      Em s&iacute;ntese
+     </h2>
+     <p>
+      A prote&ocirc;mica quantitativa transforma sinais de espectrometria de massas em estimativas compar&aacute;veis de abund&acirc;ncia proteica. A confiabilidade da conclus&atilde;o depende de uma cadeia de decis&otilde;es: qualidade da identifica&ccedil;&atilde;o, normaliza&ccedil;&atilde;o apropriada, tratamento criterioso de valores ausentes, modelo compat&iacute;vel com o desenho experimental e interpreta&ccedil;&atilde;o conjunta de efeito e incerteza. O resultado mais &uacute;til n&atilde;o &eacute; apenas uma lista de prote&iacute;nas significativas, mas uma evid&ecirc;ncia bem contextualizada e pass&iacute;vel de valida&ccedil;&atilde;o.
+     </p>
+     <section class="references" id="referencias">
+      <h2>
+       Refer&ecirc;ncias
+      </h2>
+      <ol>
+       <li>
+        Ritchie ME et al. (2015). limma powers differential expression analyses for RNA-sequencing and microarray studies.
+        <em>
+         Nucleic Acids Research
+        </em>
+        .
+        <a href="https://doi.org/10.1093/nar/gkv007" rel="noopener" target="_blank">
+         doi:10.1093/nar/gkv007
+        </a>
+        .
+       </li>
+       <li>
+        Lazar C et al. (2016). Accounting for the multiple natures of missing values in label-free quantitative proteomics data sets to compare imputation strategies.
+        <em>
+         Journal of Proteome Research
+        </em>
+        .
+        <a href="https://doi.org/10.1021/acs.jproteome.5b00981" rel="noopener" target="_blank">
+         doi:10.1021/acs.jproteome.5b00981
+        </a>
+        .
+       </li>
+       <li>
+        Choi M et al. (2014). MSstats: an R package for statistical analysis of quantitative mass spectrometry-based proteomic experiments.
+        <em>
+         Bioinformatics
+        </em>
+        .
+        <a href="https://doi.org/10.1093/bioinformatics/btt305" rel="noopener" target="_blank">
+         doi:10.1093/bioinformatics/btt305
+        </a>
+        .
+       </li>
+       <li>
+        Benjamini Y, Hochberg Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing.
+        <em>
+         Journal of the Royal Statistical Society: Series B
+        </em>
+        .
+        <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" rel="noopener" target="_blank">
+         doi:10.1111/j.2517-6161.1995.tb02031.x
+        </a>
+        .
+       </li>
+       <li>
+        Aebersold R, Mann M. (2016). Mass-spectrometric exploration of proteome structure and function.
+        <em>
+         Nature
+        </em>
+        .
+        <a href="https://doi.org/10.1038/nature19949" rel="noopener" target="_blank">
+         doi:10.1038/nature19949
+        </a>
+        .
+       </li>
+      </ol>
+     </section>
+     <div class="back-cta article-cta">
+      <div>
+       <h3>
+        Quer aprofundar a an&aacute;lise dos seus dados?
+       </h3>
+       <p>
+        Conhe&ccedil;a os servi&ccedil;os de bioinform&aacute;tica e consultoria para projetos de pesquisa.
+       </p>
+      </div>
+      <a class="btn btn-primary" href="index.html#contato">
+       Falar sobre meu projeto
+      </a>
+     </div>
+     <p class="article-back">
+      <a href="divulgacao-cientifica.html">
+       &larr; Voltar &agrave; revista cient&iacute;fica
+      </a>
+     </p>
+    </article>
+   </div>
+  </section>
+  <a class="floating-contact" href="index.html#contato">
+   Vamos conversar &nearrow;
+  </a>
+  <footer>
+   <div class="container footer-inner">
+    <span>
+     &copy; 2026 GB Bioinformatics
+    </span>
+    <a href="index.html">
+     &larr; Voltar para home
+    </a>
+   </div>
+   <div class="container" style="padding-bottom:16px;text-align:center">
+    <a href="politica-de-privacidade.html" style="font-size:12px;color:var(--text-tertiary)">
+     Pol&iacute;tica de Privacidade
+    </a>
+   </div>
+  </footer>
+  <script src="script.js">
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script data-cf-beacon='{"token": "6b4488f28a99471791528139cd4b5e89"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module">
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+ </body>
+</html>

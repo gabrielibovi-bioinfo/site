@@ -9,6 +9,8 @@ const SEARCH_INDEX = [
   { title: "Divulgação científica", tag: "Artigos", url: "divulgacao-cientifica.html", keywords: "divulgacao cientifica 16s rrna metagenomica transcriptomica rnaseq" },
   { title: "Artigo: Metagenômica 16S", tag: "Artigo", url: "artigo-metagenomica-16s.html", keywords: "16s rrna microbioma amplicon taxonomia diversidade" },
   { title: "Artigo: Transcriptômica RNA-seq", tag: "Artigo", url: "artigo-transcriptomica-rnaseq.html", keywords: "transcriptomica rnaseq expressão diferencial" },
+  { title: "Artigo: Proteômica quantitativa", tag: "Artigo", url: "artigo-proteomica-quantitativa.html", keywords: "proteomica quantitativa lfq tmt dia normalizacao valores ausentes imputacao limma msstats" },
+  { title: "Artigo: Log2FC e significância estatística", tag: "Artigo", url: "artigo-log2fc-significancia-proteomica.html", keywords: "proteomica log2fc fold change valor p fdr significancia estatistica volcano plot tamanho efeito" },
   { title: "Política de Privacidade", tag: "Privacidade", url: "politica-de-privacidade.html", keywords: "privacidade lgpd cookies dados" },
   { title: "Home", tag: "Página inicial", url: "index.html", keywords: "home inicio servicos contato" },
   { title: "Sobre", tag: "Quem somos", url: "index.html#sobre", keywords: "sobre empresa equipe quem somos contato" },
