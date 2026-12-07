@@ -68,42 +68,112 @@
       </ul>
     </div>
 
-    <div>
-      <h2 style="font-size:20px;margin-bottom:14px;">Gráficos entregues</h2>
-      <p style="color:var(--text-secondary);font-size:13.5px;margin-bottom:16px;">Exemplos reais gerados com dados públicos.</p>
+    
+<div>
+  <h2 style="font-size:20px;margin-bottom:14px;">Gráficos entregues</h2>
+  <p style="color:var(--text-secondary);font-size:13.5px;margin-bottom:16px;">
+    Exemplos de visualizações utilizadas na análise de expressão gênica diferencial por RNA-seq.
+  </p>
 
-      <div class="carousel">
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-            <div class="carousel-slide" data-caption="Perfil de qualidade das amostras."><img src="img/fastqc_per_base_sequence_quality_plot.png" alt="Perfil de qualidade das amostras."></div>
-            <div class="carousel-slide" data-caption="Gráfico MA para análise da expressão diferencial."><img src="img/05_plotMA.jpg" alt="Gráfico MA para análise da expressão diferencial."></div>
-            <div class="carousel-slide" data-caption="Volcano plot para visualizar genes de expressão diferencial (DEG)."><img src="img/06_EnhancedVolcano.jpg" alt="Volcano plot para visualizar genes de expressão diferencial."></div>
-            <div class="carousel-slide" data-caption="Comparação do perfil das amostras com heatmap dos DEG."><img src="img/07_heatmap_DEGs.jpg" alt="Comparação do perfil das amostras com heatmap dos DEG."></div>
-            <div class="carousel-slide" data-caption="Gene Ontology (GO) descreve a função dos genes, separando em processo biológico, função molecular e componente celular."><img src="img/11A_GSEA_GO_dotplot.jpg" alt="Gene Ontology (GO) descreve a função dos genes, separando em processo biológico, função molecular e componente celular."></div>
-            <div class="carousel-slide" data-caption="Gráfico ridgeline mostra a distribuição dos níveis de expressão e p-valor."><img src="img/11B_GSEA_GO_ridgeplot.jpg" alt="Gráfico ridgeline mostra a distribuição dos níveis de expressão e p-valor."></div>
-            <div class="carousel-slide" data-caption="Rede de interações proteína-proteína (PPI) para identificar genes centrais."><img src="img/12A_PPI_network.jpg" alt="Rede de interações proteína-proteína (PPI) para identificar genes centrais."></div>
-            <div class="carousel-slide" data-caption="Gene-Concept Network para visualizar conexões entre genes e vias metabólicas."><img src="img/12B_GSEA_GO_cnetplot.jpg" alt="Gene-Concept Network para visualizar conexões entre genes e vias metabólicas."></div>
-            <div class="carousel-slide" data-caption="Enrichment Map Plot para avaliar a similaridade entre as vias."><img src="img/12C_GSEA_GO_emapplot.jpg" alt="Enrichment Map Plot para avaliar a similaridade entre as vias."></div>
-          
-          </div>
-          <button class="carousel-nav carousel-prev" aria-label="Anterior">‹</button>
-          <button class="carousel-nav carousel-next" aria-label="Próximo">›</button>
+  <div class="carousel" aria-label="Exemplos de gráficos e entregáveis de análise transcriptômica">
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <div class="carousel-slide" data-caption="Controle de qualidade e avaliação das bibliotecas de RNA-seq">
+          <img src="img/carrossel-transcriptomica/3.jpg" alt="Controle de qualidade de dados RNA-seq">
         </div>
-        <div class="carousel-meta">
-          <span class="carousel-caption"></span>
-          <span class="carousel-counter"></span>
+        <div class="carousel-slide" data-caption="Alinhamento/pseudo-alinhamento e quantificação">
+          <img src="img/carrossel-transcriptomica/4.jpg" alt="STAR ou Salmon contra genoma/transcriptoma de referência.">
         </div>
-        <div class="carousel-dots"></div>
+        <div class="carousel-slide" data-caption="Análise de expressão diferencial com DESeq2">
+          <img src="img/carrossel-transcriptomica/5.jpg" alt="Volcano plot de expressão diferencial">
+        </div>
+        <div class="carousel-slide" data-caption="Análise de expressão diferencial com DESeq2">
+          <img src="img/carrossel-transcriptomica/6.jpg" alt="Heatmap de expressão diferencial">
+        </div>
+        <div class="carousel-slide" data-caption="Enriquecimento funcional de processos e vias biológicas">
+          <img src="img/carrossel-transcriptomica/8.jpg" alt="Análise de enriquecimento funcional">
+        </div>
+        <div class="carousel-slide" data-caption="Redes de associação entre genes e processos biológicos">
+          <img src="img/carrossel-transcriptomica/9.jpg" alt="Rede de enriquecimento funcional">
+        </div>
       </div>
+      <button class="carousel-nav carousel-prev" aria-label="Anterior">‹</button>
+      <button class="carousel-nav carousel-next" aria-label="Próximo">›</button>
+    </div>
+    <div class="carousel-meta">
+      <span class="carousel-caption"></span>
+      <span class="carousel-counter"></span>
+    </div>
+    <div class="carousel-dots"></div>
+  </div>
+</div>
+
+<div class="container pricing-section" id="investimento">
+  <div class="section-head">
+    <p class="eyebrow">Pacotes e investimento</p>
+    <h2>Análise transcriptômica (RNA-seq)</h2>
+    <p>
+      Análise de dados de sequenciamento de RNA para identificação de genes diferencialmente expressos e interpretação de processos e vias biológicas.
+      Valores de referência para projetos com até 10 amostras e dois grupos experimentais. O escopo final é confirmado após avaliação dos dados e do desenho experimental.
+    </p>
+  </div>
+
+  <div class="pricing-card">
+    <p class="eyebrow">Pacote essencial · Base obrigatória</p>
+    <div class="price">R$ 580,00</div>
+    <ul class="price-list">
+      <li>01. Controle de qualidade: avaliação dos arquivos FASTQ, qualidade das reads e remoção de adaptadores e reads de baixa qualidade com FastQC e fastp.</li>
+      <li>02. Alinhamento ou pseudoalinhamento: utilização de STAR ou Salmon, conforme o desenho do estudo e a referência disponível.</li>
+      <li>03. Quantificação: obtenção de matrizes de contagem em nível de gene ou transcrito, com preparação dos dados para análise diferencial.</li>
+      <li>04. Análise de expressão diferencial com DESeq2, incluindo PCA, heatmap, volcano plot e tabelas de genes diferencialmente expressos.</li>
+      <li>05. Relatório técnico com descrição da metodologia, parâmetros utilizados, resultados e interpretação dos principais achados.</li>
+    </ul>
+  </div>
+
+  <div class="addon-list">
+    <div class="addon-card">
+      <strong>GSEA e enriquecimento funcional · R$ 150,00</strong>
+      <p>
+        Gene Set Enrichment Analysis utilizando GO (BP, MF e CC), KEGG e Reactome, com visualizações adequadas aos resultados: dotplot, heatplot, ridgeplot, GSEA plots, enrichment map (emapplot) e network plot (cnetplot).
+      </p>
+    </div>
+
+    <div class="addon-card">
+      <strong>Análises personalizadas · Sob consulta</strong>
+      <p>
+        Comparações adicionais entre grupos, análises de expressão por transcrito,
+        análises de splicing, integração com outros dados ômicos e outras abordagens conforme os objetivos específicos do projeto.
+      </p>
     </div>
   </div>
 
-  <div class="container">
-    <div class="back-cta">
-      <div><h3>Tem dados de RNA-seq para analisar?</h3><p>Envie por e-mail algumas informações sobre sua amostra para receber o orçamento. O valor varia de acordo com a quantidade de amostras e a complexidade da análise ou dos gráficos personalizados — normalmente entre R$ 500 e R$ 900, com nota fiscal de serviço.</p></div>
-      <a href="index.html#contato" class="btn btn-primary">Solicitar orçamento</a>
-    </div>
+  <p class="pricing-disclaimer">
+    A quantidade, o formato e a apresentação dos gráficos podem variar de acordo com o número de amostras, a qualidade dos dados, o organismo estudado e os
+    resultados obtidos. A escolha entre STAR e Salmon depende das características do projeto e da estratégia de quantificação mais adequada.
+  </p>
+
+  <div class="info-card" style="margin-top:18px">
+    <h3>Condições comerciais</h3>
+    <p>
+      Prazo estimado: 20 dias úteis após o recebimento dos dados brutos, metadados completos e pagamento inicial. Pagamento: 50% no aceite e 50% na entrega. Até três rodadas de ajustes de gráficos e relatório,
+      solicitadas em até 30 dias após a entrega. Para dois ou mais projetos, desconto de 10% sobre o total contratado. Alterações de metadados que exijam reprocessamento podem gerar cobrança adicional.
+    </p>
+    <p>
+      Os valores apresentados consideram até 10 amostras e uma comparação principal entre dois grupos experimentais. Projetos com maior número
+      de amostras, múltiplos fatores, comparações adicionais ou necessidades específicas de processamento serão avaliados individualmente.
+    </p>
   </div>
+
+  <div class="back-cta">
+    <div>
+      <h3>Tem dados de RNA-seq para analisar?</h3>
+      <p>
+        Envie informações sobre o organismo, plataforma de sequenciamento, número de amostras, grupos experimentais e objetivo do estudo para receber uma proposta personalizada. Com nota fiscal de serviço.
+      </p>
+    </div>
+    <a href="index.html#contato" class="btn btn-primary">Solicitar orçamento</a>
+  </div>
+</div>
 </section>
 
 <a class="floating-contact" href="index.html#contato" aria-label="Solicitar orçamento ou entrar em contato">Vamos conversar ↗</a>
