@@ -7,6 +7,7 @@ const SEARCH_INDEX = [
   { title: "Variant calling", tag: "Variant calling", url: "variant-calling.html", keywords: "variant calling genomica clinica gatk wgs wes snp indel cnv variantes vep annovar manhattan" },
   { title: "Consultoria em pesquisa", tag: "Consultoria", url: "index.html#consultoria", keywords: "consultoria estatistica estatística desenho experimental diagnostico diagnóstico metodologia projeto pesquisa" },
   { title: "Divulgação científica", tag: "Artigos", url: "divulgacao-cientifica.html", keywords: "divulgacao cientifica 16s rrna metagenomica transcriptomica rnaseq" },
+  { title: "Artigo: RNA-seq", tag: "Artigo", url: "artigo-rnaseq-controle-qualidade-expressao-diferencial.html", keywords: "transcriptomica rnaseq qualidade expressão diferencial" },
   { title: "Artigo: Metagenômica 16S", tag: "Artigo", url: "artigo-metagenomica-16s.html", keywords: "16s rrna microbioma amplicon taxonomia diversidade" },
   { title: "Artigo: Transcriptômica RNA-seq", tag: "Artigo", url: "artigo-transcriptomica-rnaseq.html", keywords: "transcriptomica rnaseq expressão diferencial" },
   { title: "Artigo: Proteômica quantitativa", tag: "Artigo", url: "artigo-proteomica-quantitativa.html", keywords: "proteomica quantitativa lfq tmt dia normalizacao valores ausentes imputacao limma msstats" },
