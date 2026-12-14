@@ -10,3 +10,4 @@ https://gabrielibovi-bioinfo.github.io/site/divulgacao-cientifica.html
 https://gabrielibovi-bioinfo.github.io/site/artigo-metagenomica-16s.html
 https://gabrielibovi-bioinfo.github.io/site/artigo-transcriptomica-rnaseq.html
 https://gabrielibovi-bioinfo.github.io/site/politica-de-privacidade.html
+https://gabrielibovi-bioinfo.github.io/site/artigo-rnaseq-controle-qualidade-expressao-diferencial.html
