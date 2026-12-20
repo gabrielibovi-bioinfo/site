@@ -130,7 +130,7 @@
           <p>A métrica considera as diferenças nas abundâncias, mas não incorpora diretamente as relações filogenéticas entre os microrganismos. Também não considera ausências compartilhadas como evidência de semelhança.
           </p>
           
-          <h3>Pontos fortes</h3>
+          <p><strong>Pontos fortes</strong></p>
           <p class="article-bullet">Fácil interpretação e ampla utilização em estudos de microbioma e ecologia microbiana.
           </p>
           <p class="article-bullet">Considera tanto a presença dos táxons quanto suas abundâncias.
@@ -140,7 +140,7 @@
           <p class="article-bullet">Pode ser aplicada a dados de abundância absoluta ou relativa, desde que o pré-processamento seja apropriado e documentado.
           </p>
 
-          <h3>Limitações</h3>
+          <p><strong>Limitações</strong></p>
           <p class="article-bullet">Não incorpora informações filogenéticas: dois microrganismos evolutivamente próximos são tratados como táxons distintos, assim como dois microrganismos distantes.
           </p>
 
@@ -151,12 +151,12 @@
           <p class="article-bullet">A interpretação depende da normalização e do tipo de abundância utilizado.
           </p>
 
-          <h3>Quando utilizar?</h3>
+          <p><strong>Quando utilizar?</strong></p>
           <p>É especialmente útil quando o objetivo é comparar a composição e a abundância relativa das comunidades microbianas entre grupos, tratamentos ou condições ambientais.
           
           </p>
           <h2 id="unifrac-n-o-ponderado-unweighted-unifrac">UniFrac não ponderado (Unweighted UniFrac)</h2>
-          <h3>O que é e como funciona?</h3>
+          <p><strong>O que é e como funciona?</strong></p>
           <p>O UniFrac não ponderado é uma métrica filogenética que compara comunidades microbianas considerando a presença ou ausência das linhagens representadas em uma árvore filogenética.
           </p>
           <p>Diferentemente do Bray-Curtis, que compara diretamente as abundâncias dos táxons, o UniFrac considera a estrutura evolutiva das comunidades.
@@ -166,7 +166,7 @@
           <p>Assim, duas amostras podem apresentar diferenças na composição taxonômica, mas ainda compartilhar linhagens evolutivamente próximas. Essa informação é incorporada à distância.
           </p>
 
-          <h3>Pontos fortes</h3>
+          <p><strong>Pontos fortes</strong></p>
           <p class="article-bullet">Incorpora relações filogenéticas entre os microrganismos.
           </p>
           <p class="article-bullet">Permite identificar diferenças na presença ou ausência de linhagens bacterianas.
@@ -176,7 +176,7 @@
           <p class="article-bullet">Pode revelar alterações na distribuição de linhagens microbianas que não seriam evidentes em métricas baseadas exclusivamente em abundância.
           </p>
           
-          <h3>Limitações</h3>
+          <p><strong>Limitações</strong></p>
           <p class="article-bullet">Não considera a abundância relativa dos microrganismos.
           </p>
           <p class="article-bullet">Pode ser sensível à detecção de táxons raros e a erros de sequenciamento.
@@ -186,12 +186,12 @@
           <p class="article-bullet">Depende da qualidade da árvore filogenética utilizada e da representatividade dos táxons nela incluídos.
           </p>
 
-          <h3>Quando utilizar?</h3>
+          <p><strong>Quando utilizar?</strong></p>
           <p>É indicado quando a pergunta científica está relacionada a diferenças na presença ou ausência de linhagens evolutivas entre comunidades, independentemente da abundância relativa de cada uma.
           </p>
 
           <h2 id="unifrac-ponderado-weighted-unifrac">UniFrac ponderado (Weighted UniFrac)</h2>
-          <h3>O que é e como funciona?</h3>
+          <p><strong>O que é e como funciona?</strong></p>
           <p>O UniFrac ponderado também utiliza informações filogenéticas para comparar comunidades microbianas, mas incorpora as diferenças nas abundâncias relativas dos microrganismos.
           </p>
           <p>O cálculo considera os comprimentos dos ramos da árvore filogenética e pondera cada ramo de acordo com a abundância relativa das linhagens que descendem dele em cada amostra.
@@ -201,21 +201,17 @@
           <p>Enquanto o UniFrac não ponderado considera essencialmente a presença ou ausência das linhagens, a versão ponderada incorpora sua representatividade na comunidade.
           </p>
 
-          <h3>Pontos fortes</h3>
+          <p><strong>Pontos fortes</strong></p>
           <p class="article-bullet">Combina informações de abundância relativa e relações filogenéticas.
           </p>
           <p class="article-bullet">Permite avaliar diferenças na estrutura das comunidades considerando a contribuição dos grupos microbianos mais abundantes.
           </p>
-
           <p class="article-bullet">Pode detectar alterações na abundância de linhagens evolutivamente relacionadas, mesmo quando elas continuam presentes nos dois grupos.
-          
           </p>
-
           <p class="article-bullet">É útil para investigar mudanças na estrutura filogenética das comunidades associadas a tratamentos ou condições ambientais.
-          
           </p>
-
-          <h3>Limitações</h3>
+          
+          <p><strong>Limitações</strong></p>
           <p class="article-bullet">A influência de microrganismos raros é reduzida quando comparada à influência dos grupos mais abundantes. 
           </p>
           <p class="article-bullet">Depende da qualidade e da resolução da árvore filogenética.
@@ -225,12 +221,12 @@
           <p class="article-bullet">Não deve ser interpretado como uma medida de diferença taxonômica isolada, pois incorpora a distância evolutiva entre as linhagens. 
           </p>
 
-          <h3>Quando utilizar?</h3>
+          <p><strong>Quando utilizar?</strong></p>
           <p>É especialmente indicado quando o objetivo é investigar diferenças nas comunidades microbianas considerando simultaneamente a abundância relativa dos microrganismos e suas relações evolutivas.   
           </p>
 
           <h2 id="dist-ncia-de-aitchison">Distância de Aitchison</h2>
-          <h3>O que é e como funciona?</h3>
+          <p><strong>O que é e como funciona?</strong></p>
           <p>A distância de Aitchison é uma métrica baseada na abordagem de dados composicionais (Compositional Data Analysis – CoDA).
           </p>
           <p>Essa abordagem é particularmente relevante para dados de sequenciamento de microbioma, pois os resultados são frequentemente expressos como abundâncias relativas, isto é, proporções que somam uma constante, geralmente 1 ou 100%.
@@ -242,7 +238,7 @@
           <p>Depois da transformação CLR, a distância de Aitchison corresponde à distância Euclidiana entre os perfis transformados de duas amostras. Assim, em vez de comparar diretamente as abundâncias relativas, a análise considera as relações entre os componentes da comunidade.
           </p>
 
-          <h3>Pontos fortes</h3>
+          <p><strong>Pontos fortes</strong></p>
           <p class="article-bullet">Considera a natureza composicional dos dados de microbioma.
           </p>
           <p class="article-bullet">Utiliza relações logarítmicas entre os componentes, reduzindo problemas associados à interpretação direta de proporções.
@@ -254,7 +250,7 @@
           <p class="article-bullet">Permite utilizar abordagens de análise multivariada desenvolvidas para dados composicionais.
           </p>
 
-          <h3>Limitações</h3>
+          <p><strong>Limitações</strong></p>
           <p class="article-bullet">A transformação CLR não aceita valores iguais a zero, pois o logaritmo de zero é indefinido.
           </p>
           <p class="article-bullet">É necessário adotar estratégias para lidar com zeros, como substituição de zeros ou pseudocontagens (pseudocounts).
@@ -266,7 +262,7 @@
           <p class="article-bullet">A composição das características incluídas na análise, incluindo filtragem de táxons, pode afetar as distâncias calculadas.
           </p>
 
-          <h3>Quando utilizar?</h3>
+          <p><strong>Quando utilizar?</strong></p>
           <p>É especialmente interessante quando os dados são composicionais e o objetivo é comparar as relações relativas entre os componentes das comunidades microbianas.
           </p>
           <p>Em estudos de 16S, pode complementar métricas tradicionais, como Bray-Curtis e UniFrac, oferecendo uma perspectiva diferente da estrutura do microbioma. 
@@ -275,7 +271,7 @@
           </p>
 
           <h2 id="ndice-de-jaccard-bin-rio">Índice de Jaccard binário</h2>
-          <h3>O que é e como funciona?</h3>
+          <p><strong>O que é e como funciona?</strong></p>
           <p>O índice de Jaccard (também chamado de coeficiente de similaridade de Jaccard) mede o grau de semelhança entre dois conjuntos.
           </p>
           <p>A lógica é simples: ele compara o que os dois grupos têm em comum com tudo o que existe nos dois grupos juntos.
@@ -293,91 +289,50 @@
           <p>Imagine comparar os filmes que duas pessoas assistiram. Se Ana viu {Matrix, Duna, Alien} e Bruno viu {Duna, Alien, Blade Runner}, há 2 filmes em comum (interseção) e 4 filmes diferentes no total (união). O índice de Jaccard é 2/4=0,5.
           </p>
 
-          <h3>Pontos fortes
-          
-          </h3>
-
+          <p><strong>Pontos fortes</strong></p>
           <p class="article-bullet">Intuição direta: qualquer pessoa entende a ideia de sobreposição dividida pelo total de itens.
-          
           </p>
-
           <p class="article-bullet">Escala padronizada: valores entre 0 e 1 facilitam comparações rápidas entre pares diferentes.
-          
           </p>
-
           <p class="article-bullet">Sem exigência de pesos ou ordem: funciona bem quando importa apenas a presença ou ausência de itens.
-          
           </p>
-
           <p class="article-bullet">Versatilidade interdisciplinar: serve tanto para espécies em um bioma quanto para palavras em textos, genes ou hábitos de compra.
-          
           </p>
 
-          <h3>Limitações
-          
-          </h3>
-
-          <p class="article-bullet">Ignora frequência e intensidade: se um item aparece uma vez ou cem vezes, o conjunto binário trata igual. Em textos ou análises de abundância, isso pode esconder diferenças relevantes.
-          
+          <p><strong>Limitações</strong></p>
+          <p class="article-bullet">Ignora frequência e intensidade: se um item aparece uma vez ou cem vezes, o conjunto binário trata igual. Em textos ou análises de abundância, isso pode esconder diferenças relevantes.  
           </p>
-
           <p class="article-bullet">Sensível a conjuntos pequenos: quando há poucos elementos, a mudança de um único item altera bastante o índice.
-          
           </p>
-
           <p class="article-bullet">Pode diluir a similaridade em conjuntos muito grandes: quando a união cresce muito em relação à interseção, o valor tende a ficar baixo mesmo com coincidências importantes.
-          
           </p>
 
-          <h3>Quando utilizar?
-          
-          </h3>
-
+          <p><strong>Quando utilizar?</strong></p>
           <p>Use o índice de Jaccard quando seus dados puderem ser representados como conjuntos de presenças e a pergunta central for: &quot;o quanto esses dois grupos compartilham os mesmos elementos?&quot;
-          
           </p>
-
           <p>Ecologia e biodiversidade: comparar a composição de espécies entre duas amostras.
-          
           </p>
-
           <p>Genômica e redes: avaliar genes compartilhados entre organismos ou conexões comuns entre nós de uma rede.
-          
           </p>
-
           <p>Quando a quantidade exata de ocorrências, a ordem dos itens ou a distância numérica forem decisivas, costuma valer a pena avaliar outras métricas complementares, como a similaridade do cosseno, a correlação ou índices ponderados por abundância.
-          
           </p>
 
-          <h2 id="ndice-de-jaccard-quantitativo">Índice de Jaccard quantitativo
-          
-          </h2>
+          <h2 id="ndice-de-jaccard-quantitativo">Índice de Jaccard quantitativo</h2>
 
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <p><strong>O que é e como funciona?</strong></p>
           <p>O Jaccard ponderado por abundância (também chamado de Jaccard quantitativo ou baseado em abundância) estende a lógica de interseção e união do Jaccard clássico para dados com contagens, abundâncias relativas ou pesos. Em vez de responder apenas &quot;o táxon está presente ou ausente?&quot;, ele pergunta: &quot;quanto da abundância é compartilhado entre duas amostras em comparação com o total de abundância somado nas duas?&quot;.
-          
           </p>
-
           <p>Na versão binária, cada item vale 0 (ausente) ou 1 (presente). Na versão ponderada por abundância, cada táxon i tem uma abundância ai na amostra A e bi na amostra B:
           
           </p>
-
           <p>Parte compartilhada (interseção quantitativa): para cada táxon, pega-se o mínimo entre as duas abundâncias, (ai,bi). Isso representa a fração de abundância que ambos os grupos conseguem &quot;cobrir&quot; em comum. Se um táxon só existe em uma amostra, (ai,bi)=0.
           
           </p>
-
           <p>Total considerado (união quantitativa): soma-se o máximo entre as duas abundâncias para cada táxon, (ai,bi) (uma formulação clássica de similaridade quantitativa de Jaccard).
-          
           </p>
-
-          <h3>Exemplo numérico rápido
           
-          </h3>
-
-          <p><strong>Suponha duas amostras com abundâncias relativas de três táxons:</strong>
+          <p><strong>Exemplo numérico rápido</strong></p>
+          <p>Suponha duas amostras com abundâncias relativas de três táxons:
           </p>
 
           <p>Táxon 1: Amostra A = 0,60 | Amostra B = 0,20
@@ -402,30 +357,23 @@
           
           </p>
 
-          <h3>Pontos fortes
-          
-          </h3>
+          <p><strong>Pontos fortes</strong></p>
 
           <p class="article-bullet">Evita que táxons raros com 1 ou 2 contagens tenham o mesmo peso visual ou estatístico de táxons dominantes, além de captar trocas de proporção entre comunidades que compartilham os mesmos membros.
           
           </p>
-
           <p class="article-bullet">Assim como outras métricas de abundância, ele pode ser sensível a diferenças marcantes de tamanho de biblioteca/profundidade de amostragem se os dados não forem normalizados, rarefeitos ou tratados de forma adequada ao desenho experimental.
           
           </p>
-
           <p>Jaccard binário (presença/ausência) e Jaccard ponderado por abundância (quantitativo) depende da pergunta biológica: você quer saber quais táxons/ASVs estão presentes ou como a abundância relativa/contagem se distribui entre as amostras?
           
           </p>
-
-          <h3>Quando usar Jaccard binário
           
-          </h3>
+          <p><strong>Quando usar Jaccard binário</strong></p>
 
           <p class="article-bullet">Colonização, invasão ou dispersão de táxons: comparar áreas, hospedeiros ou superfícies para ver se novos microrganismos chegaram ou se houve perda de membros, independentemente de quanto crescem.
           
           </p>
-
           <p class="article-bullet">Detecção de táxons raros ou indicadores: quando o sinal biológico está na ocorrência de espécies pouco abundantes (por exemplo, patógenos oportunistas em estágio inicial ou marcadores ambientais específicos) que seriam ofuscados por gêneros dominantes.
           
           </p>
@@ -438,37 +386,27 @@
           
           </p>
 
-          <h3>Quando usar Jaccard ponderado por abundância
-          
-          </h3>
+          <p><strong>Quando usar Jaccard ponderado por abundância</strong></p>
 
           <p>O Jaccard ponderado considera a magnitude da abundância (usando min e max por táxon), capturando tanto a troca de membros quanto mudanças de dominância.
           
           </p>
-
           <p class="article-bullet">Resposta a perturbações, tratamentos ou gradientes ambientais: avaliar como antibióticos, dieta, temperatura, pH ou carga orgânica alteram a estrutura da comunidade quando os mesmos táxons permanecem presentes, mas trocam de proporção.
           
           </p>
-
           <p class="article-bullet">Dinâmica de comunidades dominadas por poucos táxons: em ambientes como intestino, solo, água residual ou biofilmes onde poucos grupos concentram grande parte da biomassa/leituras, a variação de abundância costuma carregar o sinal principal.
           
           </p>
-
           <p class="article-bullet">Comparação de séries temporais ou réplicas biológicas: monitorar estabilidade ou resiliência de uma comunidade ao longo do tempo, em que flutuações de abundância relativa indicam respostas funcionais ou ecológicas mesmo sem extinção local completa.
           
           </p>
-
-          <p class="article-bullet">Análise de perfis funcionais ou metabólicos quantitativos: quando se comparam abundâncias de genes/vias (como predições funcionais ou metagenômica) e a intensidade relativa importa mais que a simples detecção.
-          
+          <p class="article-bullet">Análise de perfis funcionais ou metabólicos quantitativos: quando se comparam abundâncias de genes/vias (como predições funcionais ou metagenômica) e a intensidade relativa importa mais que a simples detecção. 
           </p>
-
           <p>Dica prática: em muitos pipelines de microbioma, rodar ambos (ou parear Jaccard binário com uma métrica quantitativa como Jaccard ponderado ou Bray-Curtis) ajuda a separar se a diferença entre grupos vem da identidade dos táxons ou da estrutura de abundância.
           
           </p>
 
-          <h2 id="como-comparar-as-m-tricas-de-diversidade-beta">Como comparar as métricas de diversidade beta?
-          
-          </h2>
+          <h2 id="como-comparar-as-m-tricas-de-diversidade-beta">Como comparar as métricas de diversidade beta?</h2>
 
           <p>Embora todas sejam utilizadas para comparar comunidades microbianas, as métricas apresentam diferenças importantes na forma como representam a dissimilaridade entre as amostras.
 
@@ -500,14 +438,10 @@
           
           </p>
 
-          <h3>Como escolher a métrica?
-          
-          </h3>
-
+          <h3>Como escolher a métrica?</h3>
           <p>Não existe uma métrica universalmente melhor. A escolha deve considerar a pergunta científica, as características dos dados e as informações que se deseja preservar na comparação.
           
           </p>
-
           <p><strong>Por exemplo:</strong>
           </p>
 
@@ -531,9 +465,7 @@
           
           </p>
 
-          <h2 id="como-visualizar-a-diversidade-beta-pcoa">Como visualizar a diversidade beta? PCoA
-          
-          </h2>
+          <h2 id="como-visualizar-a-diversidade-beta-pcoa">Como visualizar a diversidade beta? PCoA</h2>
 
           <p>Depois do cálculo das distâncias entre as amostras, uma das abordagens mais utilizadas para visualizar a diversidade beta é a Principal Coordinates Analysis (PCoA), ou Análise de Coordenadas Principais.
           
@@ -547,9 +479,7 @@
           
           </p>
 
-          <h3>Como interpretar o gráfico?
-          
-          </h3>
+          <h3>Como interpretar o gráfico?</h3>
 
           <p class="article-bullet">Pontos próximos: indicam comunidades com composição mais semelhante de acordo com a métrica utilizada.
           
