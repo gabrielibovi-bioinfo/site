@@ -11,7 +11,7 @@ Landing page com páginas de detalhe para cada tipo de análise oferecida, formu
 
 ```
 Estrutura do projeto
-├── index.html                  # Página inicial (home, sobre, contato)
+├── index.html                   # Página inicial (home, sobre, contato)
 ├── metagenomica-16s.html        # Metagenômica 16S rRNA
 ├── metagenomica-viral.html      # Metagenômica viral (viroma)
 ├── proteomica.html              # Proteômica quantitativa (label-free, TMT)
@@ -20,6 +20,7 @@ Estrutura do projeto
 ├── style.css                    # Estilos compartilhados por todas as páginas
 ├── script.js                    # Busca, animação do terminal e carrossel de imagens
 └── img/                         # Figuras de exemplo (gráficos reais de análises)
+└── artigos/                     # Divulgação Científica
 ```
 
 ## Tecnologias
