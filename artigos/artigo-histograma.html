@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histograma | GB Bioinformatics</title>
+  <meta name="description" content="Entenda o que é um histograma, como interpretar distribuições e escolher intervalos numéricos por regras de Sturges, Scott e Freedman–Diaconis.">
+  <link rel="canonical" href="https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-histograma.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=optional" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Histograma | GB Bioinformatics">
+  <meta property="og:description" content="Entenda o que é um histograma, como interpretar distribuições e escolher intervalos numéricos por regras de Sturges, Scott e Freedman–Diaconis.">
+  <meta property="og:url" content="https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-histograma.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Histograma | GB Bioinformatics",
+  "description": "Entenda o que é um histograma, como interpretar distribuições e escolher intervalos numéricos por regras de Sturges, Scott e Freedman–Diaconis.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Gabrieli Bovi dos Santos"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GB Bioinformatics"
+  },
+  "mainEntityOfPage": "https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-histograma.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article-content">Pular para o conteúdo</a>
+  <nav class="nav">
+    <div class="nav-inner">
+      <button aria-label="Abrir menu" class="nav-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>GB Bioinformatics</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#servicos">Serviços</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../divulgacao-cientifica.html">Divulgação científica</a>
+        <a href="../index.html#contato">Contato</a>
+      </div>
+      <div class="nav-search">
+        <input autocomplete="off" id="site-search" placeholder="Buscar conteúdo..." type="text">
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="detail-hero editorial-hero">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href="../index.html">home</a> /
+        <a href="../divulgacao-cientifica.html">Divulgação científica</a> /
+        Estatística · Distribuição de dados
+      </p>
+      <p class="eyebrow">Revista científica · Bioestatística aplicada</p>
+      <h1>Histograma</h1>
+      <p class="lead">O histograma resume a distribuição de uma variável quantitativa. Aprenda a interpretar as barras e a escolher intervalos numéricos de forma transparente para apresentar resultados científicos.</p>
+    </div>
+  </header>
+
+  <section class="editorial-section">
+    <div class="container editorial-layout">
+      <aside class="article-toc" id="article-toc">
+        <p class="toc-title">Neste artigo</p>
+        <nav aria-label="Índice do artigo"></nav>
+      </aside>
+      <article class="article-content" id="article-content">
+        <div class="article-meta">
+          <span class="article-label">Estatística · Distribuição de dados</span>
+          <time class="article-published" datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time>
+        </div>
+        
+<h2 id="o-que-e">O que é um histograma?</h2>
+<p>O histograma é um gráfico usado para descrever a distribuição de uma variável quantitativa, especialmente quando seus valores são contínuos. Ele agrupa observações em <strong>intervalos numéricos consecutivos</strong> — também chamados de classes ou *bins* — representados no eixo horizontal (eixo X). A altura de cada barra indica quantas observações pertencem ao intervalo (frequência) ou, em outra escala, a densidade correspondente.</p>
+<p>Como os intervalos são contíguos, as barras de um histograma geralmente aparecem encostadas. Isso o diferencia de um gráfico de barras convencional, que compara categorias distintas e costuma apresentar espaços entre as barras. A distinção é importante: idade, concentração, peso e tempo são variáveis quantitativas; tipo sanguíneo ou grupo experimental são categorias.</p>
+<p>O histograma oferece uma visão da forma da distribuição, mas não mostra os valores individuais. A aparência depende tanto dos dados quanto da escolha dos intervalos. Por isso, a largura e o ponto inicial das classes precisam ser considerados e informados quando influenciam a interpretação (Scott, 1979, 2009).</p>
+
+<h2 id="como-ler">Como ler e interpretar</h2>
+<p>Leia o eixo X para identificar os valores abrangidos por cada intervalo e o eixo Y para verificar a frequência ou densidade. Em um histograma de frequências com intervalos de mesma largura, uma barra mais alta representa mais observações naquela faixa. Se o eixo Y indicar densidade, a área da barra — e não apenas sua altura — representa a proporção de observações.</p>
+<ul>
+  <li><strong>Centro:</strong> região em que se concentra a maior parte das observações. Compare-a, quando apropriado, com a média ou mediana.</li>
+  <li><strong>Dispersão:</strong> extensão ocupada pelos dados e concentração das observações ao redor do centro.</li>
+  <li><strong>Assimetria:</strong> cauda mais longa à direita indica assimetria positiva; cauda mais longa à esquerda indica assimetria negativa.</li>
+  <li><strong>Modalidade:</strong> um pico sugere uma região predominante; dois ou mais picos podem indicar subgrupos ou processos distintos, mas não os comprovam.</li>
+  <li><strong>Lacunas e valores extremos:</strong> intervalos vazios ou barras isoladas podem merecer investigação, considerando o tamanho da amostra e a origem dos dados.</li>
+</ul>
+<p>Não conclua que uma variável segue distribuição normal apenas porque o histograma parece simétrico. A avaliação deve considerar o tamanho da amostra, o contexto, gráficos complementares — como o gráfico quantil-quantil (Q–Q) — e os pressupostos do método estatístico que será utilizado.</p>
+
+<h2 id="intervalos">O que são os intervalos (bins)?</h2>
+<p>Os intervalos são faixas numéricas consecutivas usadas para agrupar os dados no eixo X. Por exemplo, para uma medida em miligramas por litro, poderíamos definir as classes 0–5, 5–10, 10–15 e assim por diante. Cada observação é contada em uma única classe, de acordo com uma convenção de inclusão das bordas.</p>
+<p>Em geral, utiliza-se a mesma largura para todas as classes. Isso facilita a leitura porque, nesse caso, a altura das barras é proporcional à frequência. Se as larguras forem diferentes, a frequência deve ser representada pela <strong>área</strong> das barras; comparar apenas as alturas pode induzir a erro.</p>
+
+<h2 id="escolha">Como escolher a largura e o número de intervalos?</h2>
+<p>Não existe uma única escolha ideal para todos os conjuntos de dados. Intervalos muito largos escondem detalhes da distribuição (suavização excessiva); intervalos muito estreitos podem produzir um gráfico irregular, sensível a pequenas flutuações amostrais. A largura controla esse equilíbrio (Wand, 1997).</p>
+<p>Uma estratégia é estimar uma largura inicial por uma regra de referência e, em seguida, verificar se a forma geral observada é estável em alternativas razoáveis. As regras mais conhecidas são:</p>
+
+<h3 id="sturges">Regra de Sturges</h3>
+<p>Estima o número de intervalos a partir do tamanho da amostra:</p>
+<div class="article-formula"><strong>k = 1 + log<sub>2</sub>(n)</strong></div>
+<p>Em que <em>n</em> é o número de observações e <em>k</em> é o número estimado de classes. Uma largura aproximada pode ser obtida dividindo a amplitude dos dados por <em>k</em>: <em>h = (máximo − mínimo) / k</em>. É simples e historicamente difundida, mas pode produzir poucos intervalos em amostras grandes ou distribuições muito afastadas da forma aproximadamente normal (Scott, 2009).</p>
+
+<h3 id="scott">Regra de Scott</h3>
+<p>Estima diretamente a largura do intervalo usando o desvio-padrão:</p>
+<div class="article-formula"><strong>h = 3,5 × s × n<sup>−1/3</sup></strong></div>
+<p>Em que <em>s</em> é o desvio-padrão amostral. A regra foi desenvolvida a partir de critérios de desempenho estatístico para o histograma (Scott, 1979). Como utiliza o desvio-padrão, pode ser influenciada por valores extremos.</p>
+
+<h3 id="freedman-diaconis">Regra de Freedman–Diaconis</h3>
+<p>Utiliza a amplitude interquartil (AIQ ou IQR), que corresponde à diferença entre o terceiro e o primeiro quartis:</p>
+<div class="article-formula"><strong>h = 2 × IQR × n<sup>−1/3</sup></strong></div>
+<p>Como a amplitude interquartil é menos sensível a valores extremos do que o desvio-padrão, essa regra costuma ser uma alternativa robusta quando a distribuição é assimétrica ou contém observações extremas (Freedman &amp; Diaconis, 1981).</p>
+
+<h2 id="exemplo-pratico">Exemplo prático de cálculo</h2>
+<p>Imagine uma amostra com <em>n</em> = 100 observações, amplitude interquartil de 12 unidades e valores entre 4 e 64. Pela regra de Freedman–Diaconis:</p>
+<div class="article-formula"><strong>h = 2 × 12 × 100<sup>−1/3</sup> ≈ 5,57 unidades</strong></div>
+<p>A amplitude total é 60 unidades. Uma estimativa inicial do número de intervalos é 60 / 5,57 ≈ 10,8; portanto, seriam necessários aproximadamente 11 intervalos. Na prática, o software posiciona as bordas das classes e pode ajustar a cobertura para incluir todos os valores. O exemplo é apenas ilustrativo: em uma análise real, o cálculo deve utilizar os dados observados.</p>
+
+<h2 id="criterios">Critérios práticos para decidir</h2>
+<ol>
+  <li>Confirme que a variável é quantitativa e que a unidade de medida está definida.</li>
+  <li>Verifique o número de observações válidas, os valores ausentes e possíveis erros de digitação ou unidade.</li>
+  <li>Calcule uma largura inicial por Freedman–Diaconis ou Scott. Sturges pode servir como referência simples, especialmente em amostras menores e distribuições sem forte assimetria.</li>
+  <li>Compare algumas larguras próximas, mantendo os mesmos dados e a mesma escala dos eixos. Observe se os principais aspectos da distribuição permanecem interpretáveis.</li>
+  <li>Registre a regra utilizada, a largura escolhida, o alinhamento das bordas e se o eixo Y representa frequência, proporção ou densidade.</li>
+</ol>
+<p>Evite escolher intervalos apenas porque produzem uma forma visualmente conveniente ou confirmam uma expectativa. O objetivo é representar a distribuição de modo transparente, sem ocultar padrões relevantes nem exagerar flutuações aleatórias.</p>
+
+<h2 id="relato">Como descrever o histograma em um artigo científico?</h2>
+<p>O histograma é uma ferramenta descritiva. A descrição deve informar o que foi medido, quantas observações foram incluídas, a unidade, a forma principal da distribuição e, quando relevante, o método utilizado para definir os intervalos. As diretrizes SAMPL recomendam descrever as variáveis e os procedimentos estatísticos com detalhe suficiente para que o leitor compreenda e avalie a análise (Lang &amp; Altman, 2015).</p>
+<p>Quando a distribuição é aproximadamente simétrica, média e desvio-padrão podem ser informativos. Em distribuições assimétricas, mediana e intervalo interquartil frequentemente descrevem melhor o centro e a dispersão. Não é necessário repetir no texto todos os valores que já estão apresentados na figura ou tabela; destaque apenas os achados que ajudam a interpretação.</p>
+<div class="article-note">
+  <strong>Modelo de redação (preencha com os resultados reais):</strong>
+  <p>“A distribuição de [nome da variável] foi examinada por histograma, considerando [n] observações válidas. Os intervalos apresentaram largura de [h] [unidade], definida pela regra de [Scott/Freedman–Diaconis/Sturges]. A distribuição mostrou [descrição objetiva da forma]. A variável apresentou [média e desvio-padrão ou mediana e intervalo interquartil], em [unidade].”</p>
+</div>
+<p>Na legenda, identifique a variável, a unidade, o grupo ou população e o tamanho amostral. Se os intervalos forem relevantes para a interpretação, informe a largura ou a regra de escolha. A APA recomenda que figuras sejam compreensíveis por si mesmas e que o texto destaque o que o leitor deve observar, sem duplicar desnecessariamente todos os números (American Psychological Association, 2024).</p>
+
+<h2 id="limites">Limitações e cuidados</h2>
+<ul>
+  <li>O histograma depende da largura e do início dos intervalos; pequenas mudanças podem alterar a aparência.</li>
+  <li>Em amostras pequenas, a forma da distribuição pode ser instável.</li>
+  <li>O agrupamento elimina a visualização dos valores individuais.</li>
+  <li>Distribuições multimodais podem refletir subpopulações, lotes ou mecanismos distintos; investigue o desenho do estudo antes de atribuir uma explicação biológica.</li>
+  <li>Não use o histograma isoladamente para selecionar um teste estatístico ou declarar normalidade.</li>
+</ul>
+
+<section class="references" id="referencias">
+  <h2>Referências</h2>
+  <ol>
+    <li class="reference-item">American Psychological Association. (2024). <em>APA Style numbers and statistics guide</em>. <a href="https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf" target="_blank" rel="noopener">https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf</a></li>
+    <li class="reference-item">Freedman, D., &amp; Diaconis, P. (1981). On the histogram as a density estimator: L<sub>2</sub> theory. <em>Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete, 57</em>, 453–476. <a href="https://doi.org/10.1007/BF01025868" target="_blank" rel="noopener">https://doi.org/10.1007/BF01025868</a></li>
+    <li class="reference-item">Lang, T. A., &amp; Altman, D. G. (2015). Basic statistical reporting for articles published in biomedical journals: The “Statistical Analyses and Methods in the Published Literature” or the SAMPL Guidelines. <em>International Journal of Nursing Studies, 52</em>(1), 5–9. <a href="https://doi.org/10.1016/j.ijnurstu.2014.09.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.ijnurstu.2014.09.006</a></li>
+    <li class="reference-item">Scott, D. W. (1979). On optimal and data-based histograms. <em>Biometrika, 66</em>(3), 605–610. <a href="https://doi.org/10.1093/biomet/66.3.605" target="_blank" rel="noopener">https://doi.org/10.1093/biomet/66.3.605</a></li>
+    <li class="reference-item">Scott, D. W. (2009). Sturges’ rule. <em>Wiley Interdisciplinary Reviews: Computational Statistics, 1</em>(3), 303–306. <a href="https://doi.org/10.1002/wics.35" target="_blank" rel="noopener">https://doi.org/10.1002/wics.35</a></li>
+    <li class="reference-item">Wand, M. P. (1997). Data-based choice of histogram bin width. <em>The American Statistician, 51</em>(1), 59–64. <a href="https://doi.org/10.1080/00031305.1997.10473591" target="_blank" rel="noopener">https://doi.org/10.1080/00031305.1997.10473591</a></li>
+  </ol>
+</section>
+
+        <div class="back-cta article-cta">
+          <div>
+            <h3>Quer interpretar seus dados com segurança?</h3>
+            <p>Conheça os serviços de análise de dados e consultoria em pesquisa da GB Bioinformatics.</p>
+          </div>
+          <a class="btn btn-primary" href="../index.html#contato">Falar sobre meu projeto</a>
+        </div>
+        <p class="article-back"><a href="../divulgacao-cientifica.html">← Voltar à divulgação científica</a></p>
+      </article>
+    </div>
+  </section>
+
+  <a class="floating-contact" href="../index.html#contato">Vamos conversar ↗</a>
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 GB Bioinformatics</span>
+      <a href="../index.html">← Voltar para home</a>
+    </div>
+    <div class="container" style="padding-bottom:16px;text-align:center">
+      <a href="../politica-de-privacidade.html" style="font-size:12px;color:var(--text-tertiary)">Política de Privacidade</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+  <script data-cf-beacon='{"token": "6b4488f28a99471791528139cd4b5e89"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
+</body>
+</html>

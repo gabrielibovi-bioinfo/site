@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gráfico Histograma | GB Bioinformatics</title>
+  <meta name="description" content="Tutorial de R para construir histogramas com ggplot2, escolher intervalos pela regra de Freedman–Diaconis e exportar figuras científicas.">
+  <link rel="canonical" href="https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-grafico-histograma.html">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=optional" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gráfico Histograma | GB Bioinformatics">
+  <meta property="og:description" content="Tutorial de R para construir histogramas com ggplot2, escolher intervalos pela regra de Freedman–Diaconis e exportar figuras científicas.">
+  <meta property="og:url" content="https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-grafico-histograma.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gráfico Histograma | GB Bioinformatics",
+  "description": "Tutorial de R para construir histogramas com ggplot2, escolher intervalos pela regra de Freedman–Diaconis e exportar figuras científicas.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Gabrieli Bovi dos Santos"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "GB Bioinformatics"
+  },
+  "mainEntityOfPage": "https://gabrielibovi-bioinfo.github.io/site/artigos/artigo-grafico-histograma.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article-content">Pular para o conteúdo</a>
+  <nav class="nav">
+    <div class="nav-inner">
+      <button aria-label="Abrir menu" class="nav-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>GB Bioinformatics</a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#servicos">Serviços</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../divulgacao-cientifica.html">Divulgação científica</a>
+        <a href="../index.html#contato">Contato</a>
+      </div>
+      <div class="nav-search">
+        <input autocomplete="off" id="site-search" placeholder="Buscar conteúdo..." type="text">
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="detail-hero editorial-hero">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href="../index.html">home</a> /
+        <a href="../divulgacao-cientifica.html">Divulgação científica</a> /
+        Gráficos · R e ggplot2
+      </p>
+      <p class="eyebrow">Revista científica · Bioestatística aplicada</p>
+      <h1>Gráfico Histograma</h1>
+      <p class="lead">Aprenda a construir um histograma em R com ggplot2, definir a largura dos intervalos, ajustar a apresentação e exportar uma figura pronta para revisão e submissão científica.</p>
+    </div>
+  </header>
+
+  <section class="editorial-section">
+    <div class="container editorial-layout">
+      <aside class="article-toc" id="article-toc">
+        <p class="toc-title">Neste artigo</p>
+        <nav aria-label="Índice do artigo"></nav>
+      </aside>
+      <article class="article-content" id="article-content">
+        <div class="article-meta">
+          <span class="article-label">Gráficos · R e ggplot2</span>
+          <time class="article-published" datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time>
+        </div>
+        
+<h2 id="objetivo">O que vamos construir</h2>
+<p>Neste tutorial, vamos criar um histograma em R usando o pacote <strong>ggplot2</strong>. O exemplo utiliza dados simulados de concentração de um biomarcador, com distribuição assimétrica à direita. O objetivo é demonstrar um fluxo reproduzível: preparar os dados, calcular a largura dos intervalos, construir o gráfico, revisar a apresentação e exportar a figura em alta resolução.</p>
+<p>O código usa a regra de Freedman–Diaconis como ponto de partida. A largura de classe é calculada a partir da amplitude interquartil e do tamanho da amostra; não é um valor escolhido para produzir uma aparência específica. A documentação do ggplot2 recomenda avaliar a largura e os limites dos intervalos, pois a configuração padrão de 30 classes é apenas um ponto inicial para exploração, não uma escolha universal (Wickham, 2016; documentação do ggplot2).</p>
+
+<h2 id="preparar">1. Instalar e carregar o pacote</h2>
+<p>Se ainda não tiver o ggplot2 instalado, execute a linha comentada uma única vez. Depois, carregue o pacote:</p>
+<pre><code>install.packages("ggplot2")  # executar apenas se necessário
+library(ggplot2)</code></pre>
+
+<h2 id="dados">2. Preparar os dados</h2>
+<p>O exemplo abaixo cria uma amostra simulada e reprodutível. O comando <code>set.seed()</code> permite reproduzir os mesmos dados em execuções futuras. Para analisar seu próprio conjunto, substitua o bloco de simulação pela importação de um arquivo CSV e indique a coluna numérica que deseja representar.</p>
+<pre><code>set.seed(2026)
+
+dados &lt;- data.frame(
+  concentracao = rlnorm(
+    n = 180,
+    meanlog = 2.3,
+    sdlog = 0.35
+  )
+)
+
+# Para dados reais:
+# dados &lt;- read.csv("meus_dados.csv")
+# x &lt;- dados[["concentracao"]]
+
+x &lt;- dados$concentracao
+x &lt;- x[is.finite(x)]</code></pre>
+<p>Antes de construir o gráfico, confirme se a coluna contém valores numéricos na unidade correta. O filtro <code>is.finite()</code> remove valores ausentes e não finitos. Se houver mais de um grupo experimental, faça primeiro uma avaliação global ou construa painéis separados, evitando sobrepor histogramas sem uma estratégia visual clara.</p>
+
+<h2 id="largura">3. Calcular a largura dos intervalos</h2>
+<p>A regra de Freedman–Diaconis define a largura <em>h</em> como:</p>
+<div class="article-formula"><strong>h = 2 × IQR(x) / n<sup>1/3</sup></strong></div>
+<p>Em R, <code>IQR()</code> calcula a amplitude interquartil e <code>length(x)</code> retorna o número de observações válidas. A largura resultante mantém a unidade da variável. O código também calcula um limite inicial alinhado a múltiplos dessa largura, para que as bordas das classes sejam reproduzíveis.</p>
+<pre><code>n &lt;- length(x)
+largura_fd &lt;- 2 * IQR(x) / (n^(1/3))
+
+limite_inicial &lt;- floor(min(x) / largura_fd) * largura_fd</code></pre>
+<p>Se a amplitude interquartil for zero — por exemplo, em dados com muitos valores repetidos — a largura pode ser zero. Nesse caso, não force o código a prosseguir: examine os dados, confirme se a variável é contínua e considere uma regra alternativa, como Scott, ou intervalos definidos por justificativa substantiva. A escolha deve ser documentada.</p>
+
+<h2 id="criar">4. Construir o histograma</h2>
+<p>O <code>geom_histogram()</code> agrupa os valores e conta quantas observações caem em cada intervalo. O argumento <code>binwidth</code> recebe a largura calculada; <code>boundary</code> define uma borda de referência; e <code>closed</code> especifica qual lado do intervalo inclui o limite. Para classes de mesma largura, a frequência pode ser mostrada diretamente no eixo Y.</p>
+<pre><code>grafico &lt;- ggplot(data.frame(valor = x), aes(x = valor)) +
+  geom_histogram(
+    binwidth = largura_fd,
+    boundary = limite_inicial,
+    closed = "right",
+    fill = "#C51B7D",
+    color = "#8E0152",
+    linewidth = 0.35
+  ) +
+  labs(
+    x = "Concentração (unidade)",
+    y = "Frequência (n)"
+  ) +
+  theme_classic(base_size = 12, base_family = "Arial")
+
+print(grafico)</code></pre>
+<p>As cores seguem a paleta visual do site, mas o gráfico mantém fundo branco, barras bidimensionais, eixos simples e ausência de efeitos decorativos. Para periódicos que exigem impressão em escala de cinza, substitua o preenchimento por cinza claro e mantenha o contorno escuro. A legibilidade deve ser testada no tamanho final de publicação.</p>
+
+<h2 id="acabamento">5. Ajustes para publicação</h2>
+<p>Uma figura científica deve priorizar a leitura: unidades nos eixos, texto legível, contraste adequado e ausência de elementos que não contribuam para a interpretação. O título explicativo pode ficar na legenda da figura do manuscrito, evitando repetir informação dentro do próprio gráfico. O exemplo usa <code>theme_classic()</code> e ajusta o tamanho dos textos, linhas dos eixos e margens.</p>
+<pre><code>grafico &lt;- grafico +
+  scale_y_continuous(
+    name = "Frequência (n)",
+    expand = expansion(mult = c(0, 0.05))
+  ) +
+  scale_x_continuous(
+    name = "Concentração (unidade)",
+    expand = expansion(mult = c(0.01, 0.02))
+  ) +
+  theme_classic(base_size = 12, base_family = "Arial") +
+  theme(
+    axis.title = element_text(size = 12, color = "black"),
+    axis.text = element_text(size = 10, color = "black"),
+    axis.line = element_line(linewidth = 0.4, color = "black"),
+    axis.ticks = element_line(linewidth = 0.4, color = "black"),
+    plot.margin = margin(8, 10, 8, 8),
+    legend.position = "none"
+  )</code></pre>
+<p>Não existe uma dimensão ou resolução única obrigatória para todas as revistas. Verifique as instruções do periódico escolhido. Como ponto de partida, o script exporta um TIFF a 600 dpi e um PNG a 300 dpi, com largura de 17,8 cm. Ajuste largura, altura, formato e resolução às exigências editoriais.</p>
+
+<h2 id="exportar">6. Exportar a figura</h2>
+<pre><code>ggsave(
+  "figura_histograma.tiff",
+  plot = grafico,
+  width = 17.8,
+  height = 12,
+  units = "cm",
+  dpi = 600,
+  compression = "lzw"
+)
+
+ggsave(
+  "figura_histograma.png",
+  plot = grafico,
+  width = 17.8,
+  height = 12,
+  units = "cm",
+  dpi = 300,
+  bg = "white"
+)</code></pre>
+<p>O TIFF com compressão LZW é uma opção comum para submissão editorial, mas confirme sempre as especificações da revista. Não aumente artificialmente a resolução de uma imagem pequena: exporte diretamente do objeto gráfico com as dimensões e o DPI desejados.</p>
+
+<h2 id="descritivas">7. Obter estatísticas descritivas</h2>
+<p>O histograma deve ser acompanhado de estatísticas que resumam a amostra. Para distribuições aproximadamente simétricas, média e desvio-padrão podem ser adequados; para distribuições assimétricas, mediana e amplitude interquartil costumam ser mais informativas. A escolha depende da pergunta científica e da distribuição, e não deve ser feita apenas para combinar com o gráfico.</p>
+<pre><code>cat("n válido:", length(x), "\n")
+cat("Média:", mean(x), "\n")
+cat("Desvio-padrão:", sd(x), "\n")
+cat("Mediana:", median(x), "\n")
+cat("AIQ:", IQR(x), "\n")</code></pre>
+
+<h2 id="alternativas">8. Comparar regras de intervalos</h2>
+<p>É útil verificar se a interpretação geral se mantém quando a largura é estimada por outra regra. Scott utiliza o desvio-padrão; Freedman–Diaconis utiliza a amplitude interquartil; Sturges estima o número de classes com base no tamanho amostral. A comparação não deve servir para selecionar a imagem mais conveniente, mas para avaliar a sensibilidade da forma observada à escolha dos intervalos.</p>
+<pre><code># Scott
+largura_scott &lt;- 3.5 * sd(x) / (length(x)^(1/3))
+
+# Sturges: estima o número de classes
+k_sturges &lt;- ceiling(1 + log2(length(x)))
+largura_sturges &lt;- diff(range(x)) / k_sturges</code></pre>
+<p>O script completo, com verificações, exportação e estatísticas descritivas, está disponível para consulta e execução:</p>
+<p><a class="btn btn-ghost" href="../scripts/histograma_publicacao.R" download>Baixar script R completo</a></p>
+
+<h2 id="relato">Como relatar o resultado no manuscrito?</h2>
+<p>Para descrever um histograma, informe a variável, a unidade, o número de observações válidas, a regra ou largura dos intervalos e o padrão observado. Se apresentar estatísticas descritivas, indique a medida de centro e dispersão compatível com a distribuição. As diretrizes SAMPL recomendam transparência sobre métodos, variáveis, tamanho amostral, software e precisão dos resultados (Lang &amp; Altman, 2015).</p>
+<div class="article-note">
+  <strong>Exemplo de legenda para a figura (dados simulados):</strong>
+  <p><strong>Figura 1.</strong> Distribuição simulada da concentração do biomarcador. Nota. Histograma construído com 180 observações simuladas; largura dos intervalos estimada pela regra de Freedman–Diaconis. A figura é ilustrativa e não representa resultados de um estudo real.</p>
+</div>
+<div class="article-note">
+  <strong>Modelo de resultado para preencher com dados reais:</strong>
+  <p>“A distribuição de [variável] foi representada por histograma, com [n] observações válidas e intervalos de largura [h] [unidade], definidos pela regra de [método]. A distribuição apresentou [descrição]. A [média ± desvio-padrão ou mediana (AIQ)] foi [valor], [unidade].”</p>
+</div>
+<p>Não invente valores para preencher o texto: calcule as estatísticas a partir da base final analisada. Se houver comparação entre grupos ou teste de hipótese, relate também o método inferencial, estimativa do efeito e medida de incerteza apropriada. Um histograma, por si só, não fornece valor de <em>p</em>.</p>
+
+<section class="references" id="referencias">
+  <h2>Referências</h2>
+  <ol>
+    <li class="reference-item">Freedman, D., &amp; Diaconis, P. (1981). On the histogram as a density estimator: L<sub>2</sub> theory. <em>Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete, 57</em>, 453–476. <a href="https://doi.org/10.1007/BF01025868" target="_blank" rel="noopener">https://doi.org/10.1007/BF01025868</a></li>
+    <li class="reference-item">Lang, T. A., &amp; Altman, D. G. (2015). Basic statistical reporting for articles published in biomedical journals: The SAMPL Guidelines. <em>International Journal of Nursing Studies, 52</em>(1), 5–9. <a href="https://doi.org/10.1016/j.ijnurstu.2014.09.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.ijnurstu.2014.09.006</a></li>
+    <li class="reference-item">Scott, D. W. (1979). On optimal and data-based histograms. <em>Biometrika, 66</em>(3), 605–610. <a href="https://doi.org/10.1093/biomet/66.3.605" target="_blank" rel="noopener">https://doi.org/10.1093/biomet/66.3.605</a></li>
+    <li class="reference-item">Wickham, H. (2016). <em>ggplot2: Elegant graphics for data analysis</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-3-319-24277-4" target="_blank" rel="noopener">https://doi.org/10.1007/978-3-319-24277-4</a>. Para os argumentos de construção do histograma, consulte também a <a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html" target="_blank" rel="noopener">documentação oficial de geom_histogram()</a>. <a href="https://ggplot2.tidyverse.org/reference/geom_histogram.html" target="_blank" rel="noopener">https://ggplot2.tidyverse.org/reference/geom_histogram.html</a></li>
+    <li class="reference-item">Wand, M. P. (1997). Data-based choice of histogram bin width. <em>The American Statistician, 51</em>(1), 59–64. <a href="https://doi.org/10.1080/00031305.1997.10473591" target="_blank" rel="noopener">https://doi.org/10.1080/00031305.1997.10473591</a></li>
+  </ol>
+</section>
+
+        <div class="back-cta article-cta">
+          <div>
+            <h3>Quer interpretar seus dados com segurança?</h3>
+            <p>Conheça os serviços de análise de dados e consultoria em pesquisa da GB Bioinformatics.</p>
+          </div>
+          <a class="btn btn-primary" href="../index.html#contato">Falar sobre meu projeto</a>
+        </div>
+        <p class="article-back"><a href="../divulgacao-cientifica.html">← Voltar à divulgação científica</a></p>
+      </article>
+    </div>
+  </section>
+
+  <a class="floating-contact" href="../index.html#contato">Vamos conversar ↗</a>
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 GB Bioinformatics</span>
+      <a href="../index.html">← Voltar para home</a>
+    </div>
+    <div class="container" style="padding-bottom:16px;text-align:center">
+      <a href="../politica-de-privacidade.html" style="font-size:12px;color:var(--text-tertiary)">Política de Privacidade</a>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+  <script data-cf-beacon='{"token": "6b4488f28a99471791528139cd4b5e89"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
+</body>
+</html>
