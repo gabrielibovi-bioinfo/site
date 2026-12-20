@@ -80,9 +80,7 @@
 
         <h1>Diversidade beta: o que é e por que é importante?
         
-        </h1>
-
-        <p class="lead">Como comparar comunidades microbianas por métricas de distância, visualizar padrões com PCoA e interpretar testes multivariados.
+        </h1><p class="lead">Como comparar comunidades microbianas por métricas de distância, visualizar padrões com PCoA e interpretar testes multivariados.
         
         </p>
       </div>
@@ -110,205 +108,103 @@
           <h2 id="introducao">O que é diversidade beta?
           
           </h2>
-
           <p>A diversidade beta representa a variação na composição das comunidades microbianas entre diferentes amostras. Enquanto a diversidade alfa descreve características da diversidade dentro de uma amostra, a diversidade beta permite comparar comunidades e avaliar o quanto elas são semelhantes ou diferentes entre si.
-          
           </p>
-
           <p>Em estudos de sequenciamento do gene 16S rRNA, essa análise é especialmente importante para investigar alterações na composição microbiana associadas a diferentes condições ambientais, tratamentos, grupos experimentais ou características das amostras.
-          
           </p>
-
           <p>A diversidade beta é geralmente calculada por meio de métricas de distância ou dissimilaridade, que comparam a composição das amostras par a par e geram uma matriz de distâncias. Essa matriz pode ser utilizada em análises de ordenação, como a Principal Coordinates Analysis (PCoA), para representar visualmente as relações entre as comunidades microbianas.
-          
           </p>
-
           <p>A escolha da métrica influencia a interpretação dos resultados, pois diferentes métodos consideram aspectos distintos da composição microbiana: abundância dos táxons, presença ou ausência de microrganismos, relações filogenéticas ou propriedades composicionais dos dados.
-          
           </p>
 
-          <h2 id="bray-curtis">Bray-Curtis
-          
-          </h2>
-
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <h2 id="bray-curtis">Bray-Curtis</h2>
+          <strong>O que é e como funciona?</strong>
           <p>A dissimilaridade de Bray-Curtis é uma das métricas mais utilizadas em estudos de ecologia microbiana. Ela quantifica a diferença na composição de duas comunidades considerando a abundância dos táxons presentes em cada amostra.
-          
           </p>
-
           <p>Seu cálculo compara as abundâncias de cada táxon entre duas amostras, somando as diferenças absolutas e dividindo pelo total combinado das abundâncias. O resultado geralmente varia de 0 a 1, quando utilizada a formulação convencional com abundâncias não negativas:
-          
           </p>
-
           <p class="article-bullet">0: comunidades com composição e abundâncias idênticas;
-          
           </p>
-
           <p class="article-bullet">1: comunidades sem abundâncias compartilhadas.
-          
           </p>
-
           <p>A métrica considera as diferenças nas abundâncias, mas não incorpora diretamente as relações filogenéticas entre os microrganismos. Também não considera ausências compartilhadas como evidência de semelhança.
-          
           </p>
-
-          <h3>Pontos fortes
           
-          </h3>
-
+          <h3>Pontos fortes</h3>
           <p class="article-bullet">Fácil interpretação e ampla utilização em estudos de microbioma e ecologia microbiana.
-          
           </p>
-
           <p class="article-bullet">Considera tanto a presença dos táxons quanto suas abundâncias.
-          
           </p>
-
           <p class="article-bullet">Permite identificar diferenças na composição das comunidades entre condições experimentais.
-          
           </p>
-
           <p class="article-bullet">Pode ser aplicada a dados de abundância absoluta ou relativa, desde que o pré-processamento seja apropriado e documentado.
-          
           </p>
 
-          <h3>Limitações
-          
-          </h3>
-
+          <h3>Limitações</h3>
           <p class="article-bullet">Não incorpora informações filogenéticas: dois microrganismos evolutivamente próximos são tratados como táxons distintos, assim como dois microrganismos distantes.
-          
           </p>
 
           <p class="article-bullet">Pode ser influenciada por táxons abundantes, que contribuem significativamente para as diferenças entre as amostras.
-          
           </p>
-
           <p class="article-bullet">Não considera ausências compartilhadas na avaliação da similaridade.
-          
           </p>
-
           <p class="article-bullet">A interpretação depende da normalização e do tipo de abundância utilizado.
-          
           </p>
 
-          <h3>Quando utilizar?
-          
-          </h3>
-
+          <h3>Quando utilizar?</h3>
           <p>É especialmente útil quando o objetivo é comparar a composição e a abundância relativa das comunidades microbianas entre grupos, tratamentos ou condições ambientais.
           
           </p>
-
-          <h2 id="unifrac-n-o-ponderado-unweighted-unifrac">UniFrac não ponderado (Unweighted UniFrac)
-          
-          </h2>
-
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <h2 id="unifrac-n-o-ponderado-unweighted-unifrac">UniFrac não ponderado (Unweighted UniFrac)</h2>
+          <h3>O que é e como funciona?</h3>
           <p>O UniFrac não ponderado é uma métrica filogenética que compara comunidades microbianas considerando a presença ou ausência das linhagens representadas em uma árvore filogenética.
-          
           </p>
-
           <p>Diferentemente do Bray-Curtis, que compara diretamente as abundâncias dos táxons, o UniFrac considera a estrutura evolutiva das comunidades.
-          
           </p>
-
           <p>Seu cálculo utiliza os comprimentos dos ramos da árvore filogenética. A distância é determinada pela proporção dos comprimentos dos ramos que estão associados a linhagens presentes em apenas uma das duas comunidades comparadas, em relação ao conjunto de ramos relevantes.
-          
           </p>
-
           <p>Assim, duas amostras podem apresentar diferenças na composição taxonômica, mas ainda compartilhar linhagens evolutivamente próximas. Essa informação é incorporada à distância.
-          
           </p>
 
-          <h3>Pontos fortes
-          
-          </h3>
-
+          <h3>Pontos fortes</h3>
           <p class="article-bullet">Incorpora relações filogenéticas entre os microrganismos.
-          
           </p>
-
           <p class="article-bullet">Permite identificar diferenças na presença ou ausência de linhagens bacterianas.
-          
           </p>
-
           <p class="article-bullet">Não é diretamente dominado pela abundância dos táxons mais comuns.
-          
           </p>
-
           <p class="article-bullet">Pode revelar alterações na distribuição de linhagens microbianas que não seriam evidentes em métricas baseadas exclusivamente em abundância.
-          
           </p>
-
-          <h3>Limitações
           
-          </h3>
-
+          <h3>Limitações</h3>
           <p class="article-bullet">Não considera a abundância relativa dos microrganismos.
-          
           </p>
-
           <p class="article-bullet">Pode ser sensível à detecção de táxons raros e a erros de sequenciamento.
-          
           </p>
-
           <p class="article-bullet">A presença ou ausência de uma linhagem depende da profundidade de sequenciamento, da qualidade dos dados e dos critérios de filtragem.
-          
           </p>
-
           <p class="article-bullet">Depende da qualidade da árvore filogenética utilizada e da representatividade dos táxons nela incluídos.
-          
           </p>
 
-          <h3>Quando utilizar?
-          
-          </h3>
-
+          <h3>Quando utilizar?</h3>
           <p>É indicado quando a pergunta científica está relacionada a diferenças na presença ou ausência de linhagens evolutivas entre comunidades, independentemente da abundância relativa de cada uma.
-          
           </p>
 
-          <h2 id="unifrac-ponderado-weighted-unifrac">UniFrac ponderado (Weighted UniFrac)
-          
-          </h2>
-
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <h2 id="unifrac-ponderado-weighted-unifrac">UniFrac ponderado (Weighted UniFrac)</h2>
+          <h3>O que é e como funciona?</h3>
           <p>O UniFrac ponderado também utiliza informações filogenéticas para comparar comunidades microbianas, mas incorpora as diferenças nas abundâncias relativas dos microrganismos.
-          
           </p>
-
           <p>O cálculo considera os comprimentos dos ramos da árvore filogenética e pondera cada ramo de acordo com a abundância relativa das linhagens que descendem dele em cada amostra.
-          
           </p>
-
           <p>Dessa forma, diferenças entre linhagens muito abundantes podem contribuir mais para a distância entre as comunidades do que diferenças envolvendo linhagens raras.
-          
           </p>
-
           <p>Enquanto o UniFrac não ponderado considera essencialmente a presença ou ausência das linhagens, a versão ponderada incorpora sua representatividade na comunidade.
-          
           </p>
 
-          <h3>Pontos fortes
-          
-          </h3>
-
+          <h3>Pontos fortes</h3>
           <p class="article-bullet">Combina informações de abundância relativa e relações filogenéticas.
-          
           </p>
-
           <p class="article-bullet">Permite avaliar diferenças na estrutura das comunidades considerando a contribuição dos grupos microbianos mais abundantes.
-          
           </p>
 
           <p class="article-bullet">Pode detectar alterações na abundância de linhagens evolutivamente relacionadas, mesmo quando elas continuam presentes nos dois grupos.
@@ -319,163 +215,82 @@
           
           </p>
 
-          <h3>Limitações
-          
-          </h3>
-
-          <p class="article-bullet">A influência de microrganismos raros é reduzida quando comparada à influência dos grupos mais abundantes.
-          
+          <h3>Limitações</h3>
+          <p class="article-bullet">A influência de microrganismos raros é reduzida quando comparada à influência dos grupos mais abundantes. 
           </p>
-
           <p class="article-bullet">Depende da qualidade e da resolução da árvore filogenética.
-          
           </p>
-
           <p class="article-bullet">Pode ser influenciado pela normalização e pelo processamento das abundâncias.
-          
+          </p>
+          <p class="article-bullet">Não deve ser interpretado como uma medida de diferença taxonômica isolada, pois incorpora a distância evolutiva entre as linhagens. 
           </p>
 
-          <p class="article-bullet">Não deve ser interpretado como uma medida de diferença taxonômica isolada, pois incorpora a distância evolutiva entre as linhagens.
-          
+          <h3>Quando utilizar?</h3>
+          <p>É especialmente indicado quando o objetivo é investigar diferenças nas comunidades microbianas considerando simultaneamente a abundância relativa dos microrganismos e suas relações evolutivas.   
           </p>
 
-          <h3>Quando utilizar?
-          
-          </h3>
-
-          <p>É especialmente indicado quando o objetivo é investigar diferenças nas comunidades microbianas considerando simultaneamente a abundância relativa dos microrganismos e suas relações evolutivas.
-          
-          </p>
-
-          <h2 id="dist-ncia-de-aitchison">Distância de Aitchison
-          
-          </h2>
-
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <h2 id="dist-ncia-de-aitchison">Distância de Aitchison</h2>
+          <h3>O que é e como funciona?</h3>
           <p>A distância de Aitchison é uma métrica baseada na abordagem de dados composicionais (Compositional Data Analysis – CoDA).
-          
           </p>
-
           <p>Essa abordagem é particularmente relevante para dados de sequenciamento de microbioma, pois os resultados são frequentemente expressos como abundâncias relativas, isto é, proporções que somam uma constante, geralmente 1 ou 100%.
-          
           </p>
-
           <p>Essa característica introduz uma restrição matemática conhecida como efeito composicional: o aumento proporcional de um componente pode alterar as proporções dos demais, mesmo quando suas abundâncias absolutas permanecem inalteradas.
-          
           </p>
-
           <p>Para lidar com essa propriedade, a distância de Aitchison utiliza a transformação Centered Log-Ratio (CLR), que converte as abundâncias em logaritmos das razões entre cada componente e a média geométrica dos componentes da amostra.
-          
           </p>
-
           <p>Depois da transformação CLR, a distância de Aitchison corresponde à distância Euclidiana entre os perfis transformados de duas amostras. Assim, em vez de comparar diretamente as abundâncias relativas, a análise considera as relações entre os componentes da comunidade.
-          
           </p>
 
-          <h3>Pontos fortes
-          
-          </h3>
-
+          <h3>Pontos fortes</h3>
           <p class="article-bullet">Considera a natureza composicional dos dados de microbioma.
-          
           </p>
-
           <p class="article-bullet">Utiliza relações logarítmicas entre os componentes, reduzindo problemas associados à interpretação direta de proporções.
-          
           </p>
-
           <p class="article-bullet">Possui propriedades matemáticas de uma distância Euclidiana após a transformação CLR.
-          
           </p>
-
           <p class="article-bullet">É útil para investigar diferenças relativas na composição microbiana entre amostras.
-          
           </p>
-
           <p class="article-bullet">Permite utilizar abordagens de análise multivariada desenvolvidas para dados composicionais.
-          
           </p>
 
-          <h3>Limitações
-          
-          </h3>
-
+          <h3>Limitações</h3>
           <p class="article-bullet">A transformação CLR não aceita valores iguais a zero, pois o logaritmo de zero é indefinido.
-          
           </p>
-
           <p class="article-bullet">É necessário adotar estratégias para lidar com zeros, como substituição de zeros ou pseudocontagens (pseudocounts).
-          
           </p>
-
           <p class="article-bullet">A escolha do pseudocount ou do método de substituição pode influenciar os resultados, especialmente em matrizes esparsas.
-          
           </p>
-
           <p class="article-bullet">Não incorpora informações filogenéticas dos microrganismos.
-          
           </p>
-
           <p class="article-bullet">A composição das características incluídas na análise, incluindo filtragem de táxons, pode afetar as distâncias calculadas.
-          
           </p>
 
-          <h3>Quando utilizar?
-          
-          </h3>
-
+          <h3>Quando utilizar?</h3>
           <p>É especialmente interessante quando os dados são composicionais e o objetivo é comparar as relações relativas entre os componentes das comunidades microbianas.
-          
           </p>
-
-          <p>Em estudos de 16S, pode complementar métricas tradicionais, como Bray-Curtis e UniFrac, oferecendo uma perspectiva diferente da estrutura do microbioma.
-          
+          <p>Em estudos de 16S, pode complementar métricas tradicionais, como Bray-Curtis e UniFrac, oferecendo uma perspectiva diferente da estrutura do microbioma. 
           </p>
-
           <p>Um cuidado fundamental é documentar o tratamento dos zeros e a estratégia de transformação utilizada, pois essas escolhas podem afetar a interpretação dos resultados.
-          
           </p>
 
-          <h2 id="ndice-de-jaccard-bin-rio">Índice de Jaccard binário
-          
-          </h2>
-
-          <h3>O que é e como funciona?
-          
-          </h3>
-
+          <h2 id="ndice-de-jaccard-bin-rio">Índice de Jaccard binário</h2>
+          <h3>O que é e como funciona?</h3>
           <p>O índice de Jaccard (também chamado de coeficiente de similaridade de Jaccard) mede o grau de semelhança entre dois conjuntos.
-          
           </p>
-
           <p>A lógica é simples: ele compara o que os dois grupos têm em comum com tudo o que existe nos dois grupos juntos.
-          
           </p>
-
           <p>Interseção: o número de elementos presentes nos dois conjuntos ao mesmo tempo.
-          
           </p>
-
           <p>União: o total de elementos distintos presentes em pelo menos um dos conjuntos (sem contar repetições).
-          
           </p>
-
           <p><strong>O resultado fica sempre entre 0 e 1 (ou de 0% a 100%):</strong>
           </p>
-
           <p class="article-bullet">0: os conjuntos não compartilham nenhum elemento.
-          
           </p>
-
           <p class="article-bullet">1: os conjuntos são idênticos.
-          
           </p>
-
           <p>Imagine comparar os filmes que duas pessoas assistiram. Se Ana viu {Matrix, Duna, Alien} e Bruno viu {Duna, Alien, Blade Runner}, há 2 filmes em comum (interseção) e 4 filmes diferentes no total (união). O índice de Jaccard é 2/4=0,5.
-          
           </p>
 
           <h3>Pontos fortes
