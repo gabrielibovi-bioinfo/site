@@ -6,13 +6,14 @@
   <title>
    Divulga&ccedil;&atilde;o cient&iacute;fica | GB Bioinformatics
   </title>
-  <meta content="Revista de divulga&ccedil;&atilde;o cient&iacute;fica sobre metagen&ocirc;mica, transcript&ocirc;mica, prote&ocirc;mica e bioinform&aacute;tica." name="description"/>
+  <meta content="Revista de divulga&ccedil;&atilde;o cient&iacute;fica sobre metagen&ocirc;mica, transcript&ocirc;mica, prote&ocirc;mica, estat&iacute;stica e visualiza&ccedil;&atilde;o de dados." name="description"/>
   <link href="style.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=optional" rel="stylesheet"/>
  </head>
  <body>
+  <a class="skip-link" href="#artigos">Pular para os artigos</a>
   <nav class="nav">
    <div class="nav-inner">
     <button aria-label="Abrir menu" class="nav-toggle" id="nav-toggle">
@@ -69,7 +70,7 @@
     <p class="lead">
      Conceitos de bioinform&aacute;tica e an&aacute;lise de dados explicados de forma acess&iacute;vel, sem perder o rigor cient&iacute;fico.
     </p>
-    <div aria-label="Filtrar artigos por tema" class="editorial-categories" role="navigation">
+    <nav aria-label="Filtrar artigos por tema" class="editorial-categories">
      <a aria-pressed="true" class="category-tab active" data-filter="all" href="#artigos">
       Todos os artigos
      </a>
@@ -82,130 +83,186 @@
      <a aria-pressed="false" class="category-tab" data-filter="proteomica" href="#artigos">
       Prote&ocirc;mica
      </a>
-    </div>
+     <a aria-pressed="false" class="category-tab" data-filter="estatistica" href="#artigos">
+      Estat&iacute;stica
+     </a>
+     <a aria-pressed="false" class="category-tab" data-filter="graficos" href="#artigos">
+      Gr&aacute;ficos
+     </a>
+    </nav>
    </div>
   </header>
-  <section id="artigos">
+  <section id="artigos" class="editorial-index">
    <div class="container">
     <div class="editorial-section-heading">
-     <p class="eyebrow">
-      Artigos e conceitos
-     </p>
-     <h2>
-      Explore por &aacute;rea de an&aacute;lise
-     </h2>
-     <p>
-      Textos introdut&oacute;rios e t&eacute;cnicos para apoiar a compreens&atilde;o dos m&eacute;todos e dos resultados.
-     </p>
+     <p class="eyebrow">Artigos e conceitos</p>
+     <h2>Explore por área de análise</h2>
+     <p>Textos introdutórios e técnicos para apoiar a compreensão dos métodos e dos resultados.</p>
     </div>
-    <div class="article-grid editorial-cards">
-     <article class="article-card editorial-card" data-category="transcriptomica">
-      <span class="article-label">Transcript&ocirc;mica &middot; RNA-seq</span>
-      <p class="editorial-kicker">Express&atilde;o g&ecirc;nica</p>
-      <h2>RNA-seq: do controle de qualidade &agrave; identifica&ccedil;&atilde;o de genes diferencialmente expressos</h2>
-      <p>Entenda como os dados de sequenciamento de RNA s&atilde;o processados, normalizados e analisados.</p>
-      <a class="service-link" href="artigo-rnaseq-controle-qualidade-expressao-diferencial.html">
-       Ler artigo
-       <span aria-hidden="true">
-        &nearrow;
-       </span>
-      </a>
-     </article>
-     
-     <article class="article-card editorial-card" data-category="metagenomica">
+    <p class="editorial-empty" hidden>Nenhum artigo encontrado nesta categoria.</p>
+    
+    <section class="editorial-topic" id="tema-metagenomica" data-topic="metagenomica" aria-labelledby="titulo-metagenomica">
+      <div class="editorial-topic-heading">
+        <p class="eyebrow">Área temática</p>
+        <h2 id="titulo-metagenomica">Metagenômica</h2>
+        <p>Microbiomas, sequenciamento 16S rRNA e diversidade de comunidades.</p>
+      </div>
+      <div class="article-grid editorial-cards">
+        <article class="article-card editorial-card" data-category="metagenomica">
       <span class="article-label">Metagen&ocirc;mica &middot; 16S rRNA</span>
       <p class="editorial-kicker">Microbioma</p>
+      <p class="card-published"><time datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time></p>
       <h2>O que o sequenciamento do gene 16S rRNA pode revelar sobre um microbioma?</h2>
       <p>Entenda o marcador 16S, o processamento de amplicons, as an&aacute;lises de diversidade e os limites da infer&ecirc;ncia taxon&ocirc;mica.</p>
-      <a class="service-link" href="artigo-metagenomica-16s.html">
+      <a class="service-link" href="artigos/artigo-metagenomica-16s.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-     <article class="article-card editorial-card" data-category="metagenomica">
+<article class="article-card editorial-card" data-category="metagenomica">
       <span class="article-label">Metagen&ocirc;mica &middot; Diversidade beta</span>
       <p class="editorial-kicker">Ecologia microbiana</p>
+      <p class="card-published"><time datetime="2026-11-27">Publicado em 27 de novembro de 2026</time></p>
       <h2>Diversidade beta: o que &eacute; e por que &eacute; importante?</h2>
       <p>Compare m&eacute;tricas de dist&acirc;ncia, entenda a PCoA, elipses de 95% e testes para diferen&ccedil;as entre comunidades.</p>
-      <a class="service-link" href="artigo-diversidade-beta.html">
+      <a class="service-link" href="artigos/artigo-diversidade-beta.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-     <article class="article-card editorial-card" data-category="transcriptomica">
+      </div>
+    </section>
+
+    <section class="editorial-topic" id="tema-transcriptomica" data-topic="transcriptomica" aria-labelledby="titulo-transcriptomica">
+      <div class="editorial-topic-heading">
+        <p class="eyebrow">Área temática</p>
+        <h2 id="titulo-transcriptomica">Transcriptômica</h2>
+        <p>RNA-seq, expressão gênica e interpretação de resultados transcriptômicos.</p>
+      </div>
+      <div class="article-grid editorial-cards">
+        <article class="article-card editorial-card" data-category="transcriptomica">
       <span class="article-label">Transcript&ocirc;mica &middot; RNA-seq</span>
       <p class="editorial-kicker">Express&atilde;o g&ecirc;nica</p>
+      <p class="card-published"><time datetime="2026-12-11">Publicado em 11 de dezembro de 2026</time></p>
+      <h2>RNA-seq: do controle de qualidade &agrave; identifica&ccedil;&atilde;o de genes diferencialmente expressos</h2>
+      <p>Entenda como os dados de sequenciamento de RNA s&atilde;o processados, normalizados e analisados.</p>
+      <a class="service-link" href="artigos/artigo-rnaseq-controle-qualidade-expressao-diferencial.html">
+       Ler artigo
+       <span aria-hidden="true">
+        &nearrow;
+       </span>
+      </a>
+     </article>
+<article class="article-card editorial-card" data-category="transcriptomica">
+      <span class="article-label">Transcript&ocirc;mica &middot; RNA-seq</span>
+      <p class="editorial-kicker">Express&atilde;o g&ecirc;nica</p>
+      <p class="card-published"><time datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time></p>
       <h2>Transcript&ocirc;mica: como o RNA-seq ajuda a entender a atividade dos genes?</h2>
       <p>Conhe&ccedil;a quantifica&ccedil;&atilde;o de transcritos, express&atilde;o diferencial, desenho experimental e interpreta&ccedil;&atilde;o funcional.</p>
-      <a class="service-link" href="artigo-transcriptomica-rnaseq.html">
+      <a class="service-link" href="artigos/artigo-transcriptomica-rnaseq.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-     <article class="article-card editorial-card" data-category="proteomica">
+      </div>
+    </section>
+
+    <section class="editorial-topic" id="tema-proteomica" data-topic="proteomica" aria-labelledby="titulo-proteomica">
+      <div class="editorial-topic-heading">
+        <p class="eyebrow">Área temática</p>
+        <h2 id="titulo-proteomica">Proteômica</h2>
+        <p>Identificação, quantificação e interpretação de proteínas.</p>
+      </div>
+      <div class="article-grid editorial-cards">
+        <article class="article-card editorial-card" data-category="proteomica">
       <span class="article-label">Prote&ocirc;mica &middot; Espectrometria de massas</span>
       <p class="editorial-kicker">Prote&iacute;nas e fen&oacute;tipo</p>
+      <p class="card-published"><time datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time></p>
       <h2>Prote&ocirc;mica: o que a an&aacute;lise de prote&iacute;nas revela sobre um sistema biol&oacute;gico?</h2>
       <p>Uma introdu&ccedil;&atilde;o &agrave; identifica&ccedil;&atilde;o e quantifica&ccedil;&atilde;o de prote&iacute;nas, &agrave;s an&aacute;lises diferenciais e aos cuidados de interpreta&ccedil;&atilde;o.</p>
-      <a class="service-link" href="artigo-proteomica.html">
+      <a class="service-link" href="artigos/artigo-proteomica.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-     <article class="article-card editorial-card" data-category="proteomica">
+<article class="article-card editorial-card" data-category="proteomica">
       <span class="article-label">Prote&ocirc;mica quantitativa &middot; An&aacute;lise diferencial</span>
       <p class="editorial-kicker">Da intensidade &agrave; abund&acirc;ncia</p>
+      <p class="card-published"><time datetime="2026-12-04">Publicado em 04 de dezembro de 2026</time></p>
       <h2>Prote&ocirc;mica quantitativa: como identificar altera&ccedil;&otilde;es na abund&acirc;ncia de prote&iacute;nas?</h2>
       <p>Como quantifica&ccedil;&atilde;o, normaliza&ccedil;&atilde;o, valores ausentes e modelos estat&iacute;sticos ajudam a identificar prote&iacute;nas diferencialmente abundantes.</p>
-      <a class="service-link" href="artigo-proteomica-quantitativa.html">
+      <a class="service-link" href="artigos/artigo-proteomica-quantitativa.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-     <article class="article-card editorial-card" data-category="proteomica">
+<article class="article-card editorial-card" data-category="proteomica">
       <span class="article-label">Prote&ocirc;mica &middot; Interpreta&ccedil;&atilde;o estat&iacute;stica</span>
       <p class="editorial-kicker">Magnitude e evid&ecirc;ncia</p>
+      <p class="card-published"><time datetime="2026-12-04">Publicado em 04 de dezembro de 2026</time></p>
       <h2>Log2FC e signific&acirc;ncia estat&iacute;stica: como interpretar resultados de prote&ocirc;mica?</h2>
       <p>Entenda Log2FC, valor-p, FDR e por que tamanho do efeito e signific&acirc;ncia precisam ser avaliados em conjunto.</p>
-      <a class="service-link" href="artigo-log2fc-significancia-proteomica.html">
+      <a class="service-link" href="artigos/artigo-log2fc-significancia-proteomica.html">
        Ler artigo
        <span aria-hidden="true">
         &nearrow;
        </span>
       </a>
      </article>
-     
-    </div>
-    <p class="editorial-empty" hidden="">
-     Nenhum artigo encontrado nesta categoria.
-    </p>
+      </div>
+    </section>
+
+    <section class="editorial-topic" id="tema-estatistica" data-topic="estatistica" aria-labelledby="titulo-estatistica">
+      <div class="editorial-topic-heading">
+        <p class="eyebrow">Área temática</p>
+        <h2 id="titulo-estatistica">Estatística</h2>
+        <p>Conceitos estatísticos aplicados à análise e interpretação de dados de pesquisa.</p>
+      </div>
+      <div class="article-grid editorial-cards">
+        <article class="article-card editorial-card" data-category="estatistica">
+      <span class="article-label">Estatística · Distribuição de dados</span>
+      <p class="editorial-kicker">Leitura e interpretação</p>
+      <p class="card-published"><time datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time></p>
+      <h2>Histograma</h2>
+      <p>Entenda como ler um histograma e escolher intervalos numéricos para representar a distribuição de dados contínuos.</p>
+      <a class="service-link" href="artigos/artigo-histograma.html">Ler artigo <span aria-hidden="true">↗</span></a>
+     </article>
+      </div>
+    </section>
+
+    <section class="editorial-topic" id="tema-graficos" data-topic="graficos" aria-labelledby="titulo-graficos">
+      <div class="editorial-topic-heading">
+        <p class="eyebrow">Área temática</p>
+        <h2 id="titulo-graficos">Gráficos</h2>
+        <p>Construção, apresentação e interpretação de visualizações científicas.</p>
+      </div>
+      <div class="article-grid editorial-cards">
+        <article class="article-card editorial-card" data-category="graficos">
+      <span class="article-label">Gráficos · R e ggplot2</span>
+      <p class="editorial-kicker">Visualização científica</p>
+      <p class="card-published"><time datetime="2026-12-20">Publicado em 20 de dezembro de 2026</time></p>
+      <h2>Gráfico Histograma</h2>
+      <p>Aprenda a construir um histograma em R, calcular a largura dos intervalos e exportar uma figura com padrão de publicação.</p>
+      <a class="service-link" href="artigos/artigo-grafico-histograma.html">Ler artigo <span aria-hidden="true">↗</span></a>
+     </article>
+      </div>
+    </section>
     <div class="back-cta">
      <div>
-      <h3>
-       Tem uma pergunta sobre seus dados?
-      </h3>
-      <p>
-       Converse sobre os objetivos do seu estudo e receba uma proposta alinhada ao desenho experimental e aos dados dispon&iacute;veis.
-      </p>
+      <h3>Tem uma pergunta sobre seus dados?</h3>
+      <p>Converse sobre os objetivos do seu estudo e receba uma proposta alinhada ao desenho experimental e aos dados disponíveis.</p>
      </div>
-     <a class="btn btn-primary" href="index.html#contato">
-      Falar sobre meu projeto
-     </a>
+     <a class="btn btn-primary" href="index.html#contato">Falar sobre meu projeto</a>
     </div>
    </div>
   </section>
@@ -234,7 +291,31 @@
   </script>
   <!-- End Cloudflare Web Analytics -->
   <script>
-   document.querySelectorAll('.category-tab').forEach(tab=>tab.addEventListener('click',()=>{const f=tab.dataset.filter;document.querySelectorAll('.category-tab').forEach(t=>{const on=t===tab;t.classList.toggle('active',on);t.setAttribute('aria-pressed',String(on));});let count=0;document.querySelectorAll('.editorial-card').forEach(card=>{const show=f==='all'||card.dataset.category===f;card.hidden=!show;if(show)count++;});document.querySelector('.editorial-empty').hidden=count>0;}));
+   (() => {
+     const tabs = [...document.querySelectorAll('.category-tab')];
+     const sections = [...document.querySelectorAll('.editorial-topic')];
+     const empty = document.querySelector('.editorial-empty');
+     function filterTopics(filter) {
+       let visible = 0;
+       sections.forEach(section => {
+         const show = filter === 'all' || section.dataset.topic === filter;
+         section.hidden = !show;
+         if (show) visible++;
+       });
+       if (empty) empty.hidden = visible > 0;
+       tabs.forEach(tab => {
+         const active = tab.dataset.filter === filter;
+         tab.classList.toggle('active', active);
+         tab.setAttribute('aria-pressed', String(active));
+       });
+     }
+     tabs.forEach(tab => tab.addEventListener('click', event => {
+       event.preventDefault();
+       filterTopics(tab.dataset.filter || 'all');
+       history.replaceState(null, '', '#artigos');
+     }));
+     filterTopics('all');
+   })();
   </script>
  </body>
 </html>

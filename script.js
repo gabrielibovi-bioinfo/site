@@ -7,11 +7,13 @@ const SEARCH_INDEX = [
   { title: "Variant calling", tag: "Variant calling", url: "variant-calling.html", keywords: "variant calling genomica clinica gatk wgs wes snp indel cnv variantes vep annovar manhattan" },
   { title: "Consultoria em pesquisa", tag: "Consultoria", url: "index.html#consultoria", keywords: "consultoria estatistica estatística desenho experimental diagnostico diagnóstico metodologia projeto pesquisa" },
   { title: "Divulgação científica", tag: "Artigos", url: "divulgacao-cientifica.html", keywords: "divulgacao cientifica 16s rrna metagenomica transcriptomica rnaseq" },
-  { title: "Artigo: RNA-seq", tag: "Artigo", url: "artigo-rnaseq-controle-qualidade-expressao-diferencial.html", keywords: "transcriptomica rnaseq qualidade expressão diferencial" },
-  { title: "Artigo: Metagenômica 16S", tag: "Artigo", url: "artigo-metagenomica-16s.html", keywords: "16s rrna microbioma amplicon taxonomia diversidade" },
-  { title: "Artigo: Transcriptômica RNA-seq", tag: "Artigo", url: "artigo-transcriptomica-rnaseq.html", keywords: "transcriptomica rnaseq expressão diferencial" },
-  { title: "Artigo: Proteômica quantitativa", tag: "Artigo", url: "artigo-proteomica-quantitativa.html", keywords: "proteomica quantitativa lfq tmt dia normalizacao valores ausentes imputacao limma msstats" },
-  { title: "Artigo: Log2FC e significância estatística", tag: "Artigo", url: "artigo-log2fc-significancia-proteomica.html", keywords: "proteomica log2fc fold change valor p fdr significancia estatistica volcano plot tamanho efeito" },
+  { title: "Artigo: RNA-seq", tag: "Artigo", url: "artigos/artigo-rnaseq-controle-qualidade-expressao-diferencial.html", keywords: "transcriptomica rnaseq qualidade expressão diferencial" },
+  { title: "Artigo: Metagenômica 16S", tag: "Artigo", url: "artigos/artigo-metagenomica-16s.html", keywords: "16s rrna microbioma amplicon taxonomia diversidade" },
+  { title: "Artigo: Transcriptômica RNA-seq", tag: "Artigo", url: "artigos/artigo-transcriptomica-rnaseq.html", keywords: "transcriptomica rnaseq expressão diferencial" },
+  { title: "Artigo: Proteômica quantitativa", tag: "Artigo", url: "artigos/artigo-proteomica-quantitativa.html", keywords: "proteomica quantitativa lfq tmt dia normalizacao valores ausentes imputacao limma msstats" },
+  { title: "Artigo: Log2FC e significância estatística", tag: "Artigo", url: "artigos/artigo-log2fc-significancia-proteomica.html", keywords: "proteomica log2fc fold change valor p fdr significancia estatistica volcano plot tamanho efeito" },
+  { title: "Artigo: Diversidade beta", tag: "Metagenômica", url: "artigos/artigo-diversidade-beta.html", keywords: "diversidade beta microbioma bray curtis unifrac pcoa permanova" },\n  { title: "Artigo: Proteômica", tag: "Proteômica", url: "artigos/artigo-proteomica.html", keywords: "proteomica espectrometria de massas proteinas" },\n  { title: "Artigo: Histograma", tag: "Estatística", url: "artigos/artigo-histograma.html", keywords: "estatística histograma distribuição frequência bins intervalos classes largura sturges scott freedman diaconis" },
+  { title: "Artigo: Gráfico Histograma", tag: "Gráficos", url: "artigos/artigo-grafico-histograma.html", keywords: "gráficos histograma R ggplot2 geom_histogram binwidth publicação científica figura" },
   { title: "Política de Privacidade", tag: "Privacidade", url: "politica-de-privacidade.html", keywords: "privacidade lgpd cookies dados" },
   { title: "Home", tag: "Página inicial", url: "index.html", keywords: "home inicio servicos contato" },
   { title: "Sobre", tag: "Quem somos", url: "index.html#sobre", keywords: "sobre empresa equipe quem somos contato" },
@@ -36,7 +38,7 @@ function initSearch(){
       results.innerHTML = '<div class="search-empty">Nenhum resultado</div>';
     } else {
       results.innerHTML = matches.map(m =>
-        `<a href="${m.url}"><div>${m.title}</div><div class="sr-tag">${m.tag}</div></a>`
+        `<a href="${window.location.pathname.includes("/artigos/") ? (m.url.startsWith("artigos/") ? m.url.replace(/^artigos\//, "") : "../" + m.url) : m.url}"><div>${m.title}</div><div class="sr-tag">${m.tag}</div></a>`
       ).join('');
     }
     results.classList.add('active');

@@ -39,3 +39,8 @@ open index.html   # ou dois cliques no arquivo
 
 ## Contato
 📧 gabrieli.bioinfo@gmail.com
+
+
+## Organização dos artigos científicos
+
+Os artigos de divulgação científica ficam na pasta `artigos/`. Os scripts R associados aos tutoriais ficam em `scripts/`. As páginas HTML dentro de `artigos/` carregam os arquivos compartilhados (`style.css` e `script.js`) por caminhos relativos (`../`).

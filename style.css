@@ -481,3 +481,57 @@ footer{border-top:1px solid var(--border)}
     margin-bottom: 1.2em;
     line-height: 1.7;
 }
+
+
+/* Blocos de código e notas dos artigos de divulgação científica */
+.article-content pre {
+  overflow-x: auto;
+  margin: 14px 0 24px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #F7F4F7;
+  color: var(--text);
+  font: 12.5px/1.65 var(--mono);
+  white-space: pre;
+}
+.article-content pre code {
+  font: inherit;
+  color: inherit;
+}
+.article-formula {
+  margin: 16px 0 22px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--pink);
+  border-radius: 0 8px 8px 0;
+  background: #FBFAF7;
+  color: var(--text);
+  font-size: 17px;
+}
+.article-note {
+  margin: 20px 0 24px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  background: #F3F7F0;
+}
+.article-note p:last-child { margin-bottom: 0; }
+
+/* Reserva a área do terminal animado para reduzir deslocamentos durante a inserção das linhas. */
+.terminal-body { height: 230px; min-height: 230px; overflow: hidden; }
+
+
+/* Editorial organization, publication dates and accessibility refinements */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;padding:10px 14px;background:#fff;color:#222;border:2px solid var(--pink);border-radius:6px}
+.skip-link:focus{top:12px}
+.editorial-topic{padding:34px 0 12px;border-top:1px solid var(--border)}
+.editorial-topic[hidden]{display:none!important}
+.editorial-topic-heading{margin-bottom:22px;max-width:760px}
+.editorial-topic-heading h2{margin:0 0 8px}
+.editorial-topic-heading>p:last-child{color:var(--text-secondary);margin:0}
+.card-published{font-size:12px;color:var(--text-tertiary);margin:0 0 10px}
+.article-published{display:inline-block;color:var(--text-tertiary);font-size:12px}
+.article-meta{flex-wrap:wrap;row-gap:6px}
+.category-tab:focus-visible,.nav a:focus-visible,.nav button:focus-visible,.service-link:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+img{max-width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
